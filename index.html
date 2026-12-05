@@ -45,6 +45,11 @@ box-shadow:0 20px 60px -15px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
 .avedit{display:flex;align-items:center;gap:14px}
 .avedit .av{width:76px;height:76px;margin:0;border-color:var(--line)}
 .avph{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:2px dashed var(--line);color:var(--mut);font-size:12px;text-align:center;flex:none}
+.crop{margin-top:12px;padding:14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.cropv{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;touch-action:none;cursor:grab;background:#000;box-shadow:0 0 0 3px #fff,0 0 0 9999px rgba(0,0,0,0)}
+.cropv img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.zrow{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:700}
+.zrow input{min-height:0;padding:0;border:0;background:none;accent-color:var(--kit);flex:1;height:32px}
 .filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--kit);color:#fff;font-weight:600;cursor:pointer}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 .name{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(28px,8.5vw,40px);line-height:1;overflow-wrap:anywhere;text-shadow:0 2px 12px rgba(0,0,0,.25)}
@@ -283,6 +288,10 @@ h2{font-size:19px}section.pad>h2:first-child{font-size:23px}.list li{padding-lef
  <label>Profilbilde</label>
  <div class="avedit"><img class="av" id="pAv" alt="" hidden><div class="avph" id="pAvPh">Ingen bilde</div>
   <div style="display:grid;gap:8px;justify-items:start"><label class="filebtn" style="margin:0">Velg bilde<input type="file" id="pFile" accept="image/*"></label><button type="button" class="ghost" id="pAvDel" style="min-height:40px">Fjern bilde</button></div></div>
+ <div class="crop" id="crop" hidden><div class="cropv" id="cropV"><img id="cropImg" alt=""></div>
+  <div class="zrow"><span aria-hidden="true">−</span><input type="range" id="cropZ" min="1" max="6" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></div>
+  <p class="note" style="margin:6px 0 0;text-align:center">Dra bildet og zoom inn på ansiktet ditt.</p>
+  <div class="row" style="margin-top:4px"><button type="button" class="ghost" id="cropNo" style="margin-top:18px">Avbryt</button><button type="button" class="go" id="cropOk" style="min-height:44px">Bruk bildet</button></div></div>
  <p class="note" id="pAvMsg" style="margin:6px 0 0">Bildet blir bare lagret på denne telefonen.</p>
  <label for="pNick">Kallenavn</label><input id="pNick" maxlength="18" placeholder="F.eks. Mats">
  <label for="pNo">Draktnummer</label><input id="pNo" type="number" inputmode="numeric" min="1" max="99">
@@ -510,15 +519,33 @@ $('ciForm').addEventListener('submit',e=>{e.preventDefault();const u=snap();
  S.ci[today()]={...dayCi(),energy:+en.get(),pain:pn.get()==='ja'};save();render();toast('Lagret. Se tipsene under.',u)});
 
 // Profil
-$('editProfile').addEventListener('click',()=>{$('pNick').value=S.prof.nick||'';$('pNo').value=S.prof.no||'';$('pPos').value=S.prof.pos||'Midtbane';$('pGG').value=S.prof.gG||'';$('pGA').value=S.prof.gA||'';$('pGS').value=S.prof.gS||'';colSel=S.prof.col||0;paintSw();tmp=[...(S.prof.teams||[])];photo=S.prof.photo||'';paintAv();paintT();$('dlg').showModal()});
+$('editProfile').addEventListener('click',()=>{$('pNick').value=S.prof.nick||'';$('pNo').value=S.prof.no||'';$('pPos').value=S.prof.pos||'Midtbane';$('pGG').value=S.prof.gG||'';$('pGA').value=S.prof.gA||'';$('pGS').value=S.prof.gS||'';colSel=S.prof.col||0;paintSw();tmp=[...(S.prof.teams||[])];photo=S.prof.photo||'';paintAv();$('crop').hidden=true;paintT();$('dlg').showModal()});
 let tmp=[],photo='';
 const paintAv=()=>{$('pAv').hidden=!photo;$('pAvPh').hidden=!!photo;$('pAvDel').hidden=!photo;if(photo)$('pAv').src=photo};
 $('pFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('pAvMsg').textContent='Velg en bildefil.';return}
  const url=URL.createObjectURL(f),im=new Image();
- im.onload=()=>{const n=320,c=document.createElement('canvas');c.width=c.height=n;const sd=Math.min(im.naturalWidth,im.naturalHeight);
-  c.getContext('2d').drawImage(im,(im.naturalWidth-sd)/2,(im.naturalHeight-sd)/2,sd,sd,0,0,n,n);photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);paintAv();$('pAvMsg').textContent='Bildet er klart. Trykk «Lagre profil».'};
+ im.onload=()=>{startCrop(im,url)};
  im.onerror=()=>{$('pAvMsg').textContent='Klarte ikke å lese bildet. Prøv et annet bilde (JPG eller PNG).'};im.src=url;e.target.value=''});
-$('pAvDel').addEventListener('click',()=>{photo='';paintAv()});const addPending=()=>{const v=$('pTeamNew').value.trim();if(v){addT(v);$('pTeamNew').value=''}return [...tmp]};
+$('pAvDel').addEventListener('click',()=>{photo='';paintAv()});
+const C={im:null,url:'',z:1,x:0,y:0,V:240,pts:new Map(),pd:0};
+const cBase=()=>C.V/Math.min(C.im.naturalWidth,C.im.naturalHeight);
+function cClamp(){const sc=cBase()*C.z,w=C.im.naturalWidth*sc,h=C.im.naturalHeight*sc;C.x=Math.min(0,Math.max(C.V-w,C.x));C.y=Math.min(0,Math.max(C.V-h,C.y))}
+function cDraw(){cClamp();const sc=cBase()*C.z,el=$('cropImg');el.style.width=C.im.naturalWidth+'px';el.style.transform=`translate(${C.x}px,${C.y}px) scale(${sc})`}
+function cZoom(nz,cx,cy){nz=Math.max(1,Math.min(6,nz));const k=nz/C.z;C.x=cx-(cx-C.x)*k;C.y=cy-(cy-C.y)*k;C.z=nz;$('cropZ').value=nz;cDraw()}
+function startCrop(im,url){if(C.url)URL.revokeObjectURL(C.url);C.im=im;C.url=url;$('crop').hidden=false;$('cropImg').src=url;C.V=$('cropV').clientWidth||240;C.z=1;
+ const sc=cBase();C.x=(C.V-im.naturalWidth*sc)/2;C.y=(C.V-im.naturalHeight*sc)/2;$('cropZ').value=1;cDraw();$('pAvMsg').textContent='Velg utsnitt, og trykk «Bruk bildet».'}
+$('cropZ').addEventListener('input',e=>cZoom(+e.target.value,C.V/2,C.V/2));
+const cv=$('cropV');
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);C.pts.set(e.pointerId,[e.clientX,e.clientY]);if(C.pts.size===2){const[a,b]=[...C.pts.values()];C.pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cv.addEventListener('pointermove',e=>{if(!C.pts.has(e.pointerId)||!C.im)return;const prev=C.pts.get(e.pointerId);C.pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(C.pts.size===1){C.x+=e.clientX-prev[0];C.y+=e.clientY-prev[1];cDraw()}
+ else if(C.pts.size===2){const[a,b]=[...C.pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=cv.getBoundingClientRect();if(C.pd)cZoom(C.z*d/C.pd,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);C.pd=d}});
+const cUp=e=>{C.pts.delete(e.pointerId);C.pd=0};cv.addEventListener('pointerup',cUp);cv.addEventListener('pointercancel',cUp);
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();cZoom(C.z*(e.deltaY<0?1.1:1/1.1),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const cEnd=()=>{$('crop').hidden=true;if(C.url)URL.revokeObjectURL(C.url);C.url='';C.im=null};
+$('cropNo').addEventListener('click',()=>{cEnd();$('pAvMsg').textContent='Bildet blir bare lagret på denne telefonen.'});
+$('cropOk').addEventListener('click',()=>{const n=320,c=document.createElement('canvas');c.width=c.height=n;const sc=cBase()*C.z;
+ c.getContext('2d').drawImage(C.im,-C.x/sc,-C.y/sc,C.V/sc,C.V/sc,0,0,n,n);photo=c.toDataURL('image/jpeg',.85);cEnd();paintAv();$('pAvMsg').textContent='Bildet er klart. Trykk «Lagre profil».'});const addPending=()=>{const v=$('pTeamNew').value.trim();if(v){addT(v);$('pTeamNew').value=''}return [...tmp]};
 const paintT=()=>{$('pTeams').innerHTML=tmp.map((n,i)=>`<div class="tl"><span>${esc(n)}</span><button type="button" class="x" data-ti="${i}" aria-label="Fjern ${esc(n)}">×</button></div>`).join('')||'<p class="note" style="margin:0 0 8px">Legg til lagene du spiller eller trener med.</p>'};
 const addT=n=>{n=n.trim().slice(0,24);if(n&&!tmp.includes(n)&&tmp.length<8){tmp.push(n);paintT()}};
 $('pTeams').addEventListener('click',e=>{const b=e.target.closest('[data-ti]');if(b){tmp.splice(+b.dataset.ti,1);paintT()}});
