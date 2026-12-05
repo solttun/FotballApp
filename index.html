@@ -279,7 +279,7 @@ h2{font-size:19px}section.pad>h2:first-child{font-size:23px}.list li{padding-lef
 <div class="toast" id="toast"><span id="toastT"></span><button id="undo">Angre</button></div>
 
 <dialog id="dlg"><form method="dialog" id="profForm">
- <h2>Min profil</h2>
+ <h2 id="dlgTitle">Min profil</h2>
  <label>Profilbilde</label>
  <div class="avedit"><img class="av" id="pAv" alt="" hidden><div class="avph" id="pAvPh">Ingen bilde</div>
   <div style="display:grid;gap:8px;justify-items:start"><label class="filebtn" style="margin:0">Velg bilde<input type="file" id="pFile" accept="image/*"></label><button type="button" class="ghost" id="pAvDel" style="min-height:40px">Fjern bilde</button></div></div>
@@ -323,7 +323,9 @@ function sample(){
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.prof)S=sample();
+const fresh=()=>({prof:{nick:'',no:'',pos:'Midtbane',teams:[],col:0,gS:3},matches:[],ses:[],ci:{}});
+let firstRun=false;
+if(!S||!S.prof||S.sample){S=fresh();firstRun=true}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let last=null,prevB=null;
 function celebrate(extra){const e=earned(),nb=prevB?e.filter(x=>!prevB.includes(x)):[];prevB=e;if(nb.length||extra){confetti()}return nb}
@@ -524,7 +526,7 @@ $('pTeamAdd').addEventListener('click',()=>{addT($('pTeamNew').value);$('pTeamNe
 $('pTeamNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('pTeamAdd').click()}});
 let colSel=0;const paintSw=()=>{$('pCol').innerHTML=KITS.map(([n,c],i)=>`<button type="button" aria-label="${n}" aria-pressed="${i===colSel}" data-i="${i}" style="background:${c}"></button>`).join('')};
 $('pCol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){colSel=+b.dataset.i;paintSw()}});
-$('profForm').addEventListener('submit',()=>{S.prof={nick:$('pNick').value.trim().slice(0,18),no:Math.max(1,Math.min(99,+$('pNo').value||0))||'',pos:$('pPos').value,teams:addPending(),photo,col:colSel,gG:+$('pGG').value||0,gA:+$('pGA').value||0,gS:+$('pGS').value||0};save();render();const nb=celebrate();if(nb.length)toast(`Nytt merke: ${nb[0]}!`)});
+$('profForm').addEventListener('submit',()=>{$('dlgTitle').textContent='Min profil';S.prof={nick:$('pNick').value.trim().slice(0,18),no:Math.max(1,Math.min(99,+$('pNo').value||0))||'',pos:$('pPos').value,teams:addPending(),photo,col:colSel,gG:+$('pGG').value||0,gA:+$('pGA').value||0,gS:+$('pGS').value||0};save();render();const nb=celebrate();if(nb.length)toast(`Nytt merke: ${nb[0]}!`)});
 $('clearSample').addEventListener('click',()=>{const u=snap();S={prof:{nick:'',no:'',pos:'Midtbane',teams:[],col:S.prof.col||0,gS:3},matches:[],ses:[],ci:{}};save();render();toast('Klar! Sett opp profilen din.',u);$('editProfile').click()});
 
 // Sikkerhetskopi
@@ -532,6 +534,7 @@ $('bkCopy').addEventListener('click',async()=>{$('bk').value=JSON.stringify(S);t
 $('bkLoad').addEventListener('click',()=>{try{const d=JSON.parse($('bk').value);if(!d.prof||!Array.isArray(d.matches)||!Array.isArray(d.ses))throw 0;const u=snap();S={prof:d.prof,matches:d.matches,ses:d.ses,ci:d.ci||{}};save();render();$('bkMsg').textContent='Hentet inn.';toast('Sikkerhetskopi hentet.',u)}catch(e){$('bkMsg').textContent='Teksten ser ikke ut som en sikkerhetskopi fra appen. Lim inn hele teksten.'}});
 
 render();prevB=earned();route();
+if(firstRun){$('dlgTitle').textContent='Velkommen! Lag profilen din';$('editProfile').click()}
 }
 </script>
 </body>
