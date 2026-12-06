@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -444,8 +445,13 @@ nav a{font-size:11px!important}
 @media(prefers-reduced-motion:reduce){.ring .fg{transition:none}#knob{transition:none}.conf{display:none}.rpe button{transition:none}}
 
  body.fresh #v-hjem .ex{display:none}
+ .bt{display:block;margin:0 0 12px;font:800 16px Unbounded,sans-serif;text-align:left;color:var(--ink,#fff);letter-spacing:0}.bx{margin-top:14px}.gwrap .bt{margin-bottom:4px}
+ body:not(.demo) #demoRev{display:none}
+ .bstrip{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;cursor:pointer;font:inherit}.bmini{display:flex;align-items:center;gap:4px}.bmini svg{width:26px;height:28px}.bmini em{font-style:normal;font-size:12px;color:var(--mut);margin-left:2px}.bnone{color:var(--mut);font-size:14px}.bcnt{margin-left:auto;font-weight:700;font-size:13px;color:var(--mut)}.bcnt::after{content:' ›';font-size:16px}
+ .bsheet{position:fixed;inset:0;z-index:40;background:rgba(3,6,15,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}.bsheet[hidden]{display:none}.bsin{width:100%;max-width:720px;max-height:86vh;overflow:auto;background:#0b1130;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}.bsin .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.bsin h2{margin:0}
+ .abbr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 8px;margin:14px 0 4px;font-size:12px;color:var(--mut)}.abbr b{display:block;font:800 12px Unbounded,sans-serif;color:var(--ink,#fff);letter-spacing:.04em}
  #slRem{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(160,140,255,.35);background:rgba(140,120,255,.12);color:#cfc6ff;font:600 14px Outfit,sans-serif;text-align:left;cursor:pointer}#slRem::before{content:'';width:8px;height:8px;border-radius:50%;background:#a08cff;flex:none}#slRem::after{content:'›';margin-left:auto;font-size:18px}#slRem[hidden]{display:none}
- #sleepBlk{margin:10px 0 6px}.slp{border-color:rgba(160,140,255,.45);background:linear-gradient(135deg,rgba(140,120,255,.14),rgba(255,255,255,.03));padding-top:14px}.slpT{display:block;font:800 16px Unbounded,sans-serif;margin-bottom:10px} body:not(.newbie) #freshMsg{display:none}
+ #sleepBlk{margin:10px 0 6px}.slp{border-color:rgba(160,140,255,.45);background:linear-gradient(135deg,rgba(140,120,255,.14),rgba(255,255,255,.03));padding-top:14px}.slpT{display:block;font:800 16px Unbounded,sans-serif;margin-bottom:12px} body:not(.newbie) #freshMsg{display:none}
  #freshMsg{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)} #freshMsg b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin-bottom:4px} #freshMsg span{color:var(--mut,#9aa6c8);font-size:14px;line-height:1.45}
 @media(min-width:760px){#freshMsg{column-span:all}}
 </style>
@@ -478,8 +484,7 @@ nav a{font-size:11px!important}
    <div class="tip ex" style="margin:16px 0 0"><div><b>Dagens mattips</b><span id="foodTip"></span></div></div>
    
   </div></div>
-  <h2 class="ex">Formmåler</h2>
-  <div class="gwrap ex"><div class="gauge"><svg viewBox="0 0 220 128" aria-hidden="true"><defs><linearGradient id="gg"><stop offset="0" stop-color="#4f7bff"/><stop offset=".32" stop-color="#22e07a"/><stop offset=".58" stop-color="#22e07a"/><stop offset=".7" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4757"/></linearGradient><filter id="gf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <div class="gwrap ex bx"><h3 class="bt">Formmåler</h3><div class="gauge"><svg viewBox="0 0 220 128" aria-hidden="true"><defs><linearGradient id="gg"><stop offset="0" stop-color="#4f7bff"/><stop offset=".32" stop-color="#22e07a"/><stop offset=".58" stop-color="#22e07a"/><stop offset=".7" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4757"/></linearGradient><filter id="gf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
    <path d="M20 112a90 90 0 0 1 180 0" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="20" stroke-linecap="round"/>
    <path d="M20 112a90 90 0 0 1 180 0" fill="none" stroke="url(#gg)" stroke-width="20" stroke-linecap="round" opacity=".5" filter="url(#gf)"/>
    <path d="M20 112a90 90 0 0 1 180 0" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"/>
@@ -490,18 +495,13 @@ nav a{font-size:11px!important}
   <h2 class="ex" style="margin-top:22px">Coachen</h2>
   <div id="homeTips" class="ex"></div>
   <div class="streak ex"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 3 2.2 3.4C11 9 10.6 5.6 12 2z"/></svg><span class="num" id="stN">0</span><span id="stT">uker på rad med minst to økter</span></div>
-  <h2 class="ex">Sesongmålene mine</h2>
-  <div class="panel goals ex" id="goals"></div>
-  <h2 class="ex">Merker</h2>
-  <p class="note ex" id="bdSum"></p>
-  <div class="badges ex" id="badges"></div>
+  <div class="panel ex bx"><h3 class="bt">Sesongmålene mine</h3><div class="goals" id="goals"></div></div>
  </div>
 </section>
 
 <!-- KAMPER -->
 <section id="v-kamper" class="pad" hidden>
- <h2>Ny kamp</h2>
- <form class="panel" id="matchForm">
+ <form class="panel bx" id="matchForm"><h3 class="bt">Ny kamp</h3>
   <div class="tw"><label>Lag</label><div class="chips" id="mTeam"></div></div>
   <label for="mOpp">Motstander</label><input id="mOpp" required maxlength="40" placeholder="F.eks. Sotra">
   <div class="row"><div><label for="mDate">Dato</label><input id="mDate" type="date" required></div>
@@ -521,8 +521,7 @@ nav a{font-size:11px!important}
 
 <!-- TRENING -->
 <section id="v-trening" class="pad" hidden>
- <h2>Logg økt</h2>
- <form class="panel" id="sesForm">
+ <form class="panel bx" id="sesForm"><h3 class="bt">Logg økt</h3>
   <div class="tw"><label>Lag</label><div class="chips" id="sTeam"></div></div>
   <label>Type</label><div class="chips" id="sType"></div>
   <p class="note" style="margin:8px 0 0">Kamp? <a href="#kamper" style="color:#9db4ff;font-weight:600;text-decoration:none">Logg under Kamper</a></p>
@@ -532,10 +531,9 @@ nav a{font-size:11px!important}
   <p class="note" id="sCalc"></p>
   <button class="go" type="submit">Lagre økt</button>
  </form>
- <h2>Siste uker</h2>
- <div class="panel"><div class="weeks" id="weeks"></div><p class="note" style="margin:12px 0 0">Belastning = minutter × hvor tungt.</p></div>
- <div id="perTeamW"><h2>Fordelt på lag</h2>
- <div class="panel"><div class="weeks" id="perTeam"></div><p class="note" style="margin:12px 0 0">Siste 7 dager.</p></div></div>
+ <div class="panel bx"><h3 class="bt">Siste uker</h3><div class="weeks" id="weeks"></div><p class="note" style="margin:12px 0 0">Belastning = minutter × hvor tungt.</p></div>
+ <div id="perTeamW">
+ <div class="panel bx"><h3 class="bt">Fordelt på lag</h3><div class="weeks" id="perTeam"></div><p class="note" style="margin:12px 0 0">Siste 7 dager.</p></div></div>
  <h2>Økter</h2>
  <ul class="list" id="sesList"></ul>
 </section>
@@ -544,6 +542,9 @@ nav a{font-size:11px!important}
 <section id="v-kort" class="pad" hidden>
  <h2>Spillerkortet mitt</h2>
  <div id="pcard"></div>
+ <button type="button" class="bstrip" id="bStrip"></button>
+ <button type="button" class="ghost" id="demoRev" style="width:100%;margin:12px 0 0">Spill av kortavsløring</button>
+ <div class="abbr"><span><b>FAR</b>Fart</span><span><b>UTH</b>Utholdenhet</span><span><b>DRI</b>Dribling</span><span><b>FYS</b>Fysikk</span><span><b>SKU</b>Skudd</span><span><b>PAS</b>Pasning</span><span><b>KMP</b>Kampform</span><span><b>INN</b>Innsats</span></div>
  <p class="note tierinfo" id="posInfo" style="margin-top:12px;color:var(--ink)"></p>
  <p class="note tierinfo" id="tierInfo" style="margin-top:4px"></p>
  <h2>Kortdesign</h2>
@@ -553,11 +554,10 @@ nav a{font-size:11px!important}
  <div id="testRem2"></div>
  <p class="note" style="margin-top:-4px">Én gang i måneden. <b>Kunstgress og fotballsko.</b> Jukser du, lurer du bare deg selv.</p><details class="how"><summary class="note">Slik fungerer det</summary><p class="note" style="margin:6px 0 0">Like forhold gir rettferdige tall. Kortet ditt oppgraderes litt og litt etter hvert som du blir bedre: maks 3 poeng per test, eller 6 med trenerkode. Første test uten trenerkode gir maks 75. Treneren gir dere koden på testdagen. Det er deg selv du konkurrerer mot.</p></details>
  <div id="tests"></div>
- <details class="how"><summary class="note">Hvordan regnes UTH, KMP og INN ut?</summary><p class="note" style="margin:6px 0 0">UTH (utholdenhet) kommer fra hvor jevnt du har trent de siste fire ukene. KMP (kampform) kommer fra kampene, målene og assistene dine. INN (innsats) kommer fra innsjekk, kvitterte tips, uker på rad med trening og søvn. Søvnen teller også litt i UTH. Søvn kan bare registreres for i dag, og det er snittet over flere netter som teller.</p></details>
+ <details class="how"><summary class="note">Hvordan regnes UTH, KMP og INN ut?</summary><p class="note" style="margin:6px 0 0">FAR, DRI, SKU, PAS og FYS kommer fra testene dine.</p><p class="note" style="margin:6px 0 0">UTH (utholdenhet) kommer fra hvor jevnt du har trent de siste fire ukene. KMP (kampform) kommer fra kampene, målene og assistene dine. INN (innsats) kommer fra innsjekk, kvitterte tips, uker på rad med trening og søvn. Søvnen teller også litt i UTH. Søvn kan bare registreres for i dag, og det er snittet over flere netter som teller.</p></details>
 </section>
 <section id="v-coach" class="pad" hidden>
- <h2>Hvordan har du det?</h2>
- <form class="panel" id="ciForm">
+ <form class="panel bx" id="ciForm"><h3 class="bt">Hvordan har du det?</h3>
    <label style="margin-top:0">Energi</label><div class="chips" id="ciEnergy"></div>
   <label>Har du vondt noe sted?</label><div class="chips" id="ciPain"></div>
   <button class="go" type="submit">Lagre og få tips</button>
@@ -574,6 +574,8 @@ nav a{font-size:11px!important}
  <a href="#kamper" data-v="kamper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/></svg>Kamper</a>
  <a href="#coach" data-v="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>Coach</a>
  <a href="#kort" data-v="kort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h14v13l-7 5-7-5z"/><path d="M9 9h6M9 13h6"/></svg>Kort<i class="ndot" id="kDot" hidden></i></a></div></nav>
+
+<div class="bsheet" id="bSheet" hidden><div class="bsin"><div class="dhead"><h2>Merker</h2><button type="button" class="dx" id="bX" aria-label="Lukk">✕</button></div><p class="note" id="bdSum" style="margin:0 0 12px"></p><div class="badges" id="badges"></div></div></div>
 
 <div class="toast" id="toast"><span id="toastT"></span><button id="undo">Angre</button></div>
 
@@ -702,8 +704,16 @@ const BADGES=[
  ['Testklar','Gjør alle fem testene',()=>TESTS.every(t=>tlist(t.k).length),'#e9b949','M9 3h6M12 3v3M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 2'],
  ['Gullkort','Tren 14 økter på fire uker',()=>S.ses.filter(s=>s.date>addD(today(),-28)).length>=14,'#ffd23f','M5 3h14v13l-7 5-7-5z'],
  ['Smart hvile','Hviledag etter en veldig tung økt',smartRest,'#7fd6ff','M3 18h18M5 18v-4h14v4M7 14v-3h4v3'],
+ ['Tre måneder','Trent jevnt i 90 dager (minst 30 økter)',()=>useSpan()>=90&&hses().length>=30,'#38bdf8','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5'],
+ ['Kampveteran','50 kamper',()=>S.matches.length>=50,'#c084fc','M8 3l4 6 4-6M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12z'],
+ ['Ti uker på rad','Ti uker på rad med minst to økter',()=>streak()>=10,'#fb923c','M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 3 2.2 3.4C11 9 10.6 5.6 12 2z'],
+ ['Hundre økter','100 økter',()=>hses().length>=100,'#f43f5e','M2 12h4M18 12h4M6 7v10M18 7v10M6 12h12'],
+ ['Et halvt år','Trent jevnt i 180 dager (minst 60 økter)',()=>useSpan()>=180&&hses().length>=60,'#818cf8','M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15h6'],
+ ['Jernvilje','26 uker på rad med minst to økter',()=>streak()>=26,'#94a3b8','M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM13 7l-3 6h4l-3 5'],
+ ['Ett år med ball','Trent jevnt i et helt år (minst 120 økter)',()=>useSpan()>=365&&hses().length>=120,'#fbbf24','M12 2a10 10 0 1 0 .01 0M12 7l1.5 3.2 3.5.4-2.6 2.4.7 3.5L12 14.8 8.9 16.5l.7-3.5L7 10.6l3.5-.4z'],
 ];
-const earned=()=>BADGES.filter(b=>b[2]()).map(b=>b[0]);
+function useSpan(){const d=S.ses.map(x=>x.date).sort()[0];return d?Math.round((pd(today())-pd(d))/864e5):0}
+const earned=()=>BADGES.filter(b=>(S.bdate||{})[b[0]]||b[2]()).map(b=>b[0]);
 function confetti(){const c=document.createElement('div');c.className='conf';const k=KITS[S.prof.col||0];const cols=[k[1],'#ffc21a','#ffffff','#14a35a'];
  c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%4]};animation-delay:${Math.random()*.5}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
 const FOOD=['Spis frokost hver dag. Grøt, brødskiver eller yoghurt med müsli gir krefter til skole og trening.','Tre måltider og to mellommåltider om dagen gir kroppen nok energi til å vokse og trene.','En banan, en brødskive eller en yoghurt en time før trening gir energi uten å ligge tungt i magen.','Spis et ordentlig måltid innen en time etter trening, for eksempel pasta med kylling eller brødskiver og et glass melk.','Få med noe grønt eller frukt til hvert måltid. Fargerik mat er god mat.','Fisk, kylling, egg, bønner og melkeprodukter hjelper musklene å bygge seg opp etter trening.','Dagen før kamp spiser du vanlig, god mat og drikker godt. Du trenger ingen spesiell mat.','Ha med en matpakke eller frukt i treningsbagen hvis det går lang tid mellom skole og trening.','Kroppen din vokser og trener samtidig, så den trenger mye mat. Spis deg god og mett.'];
@@ -787,6 +797,8 @@ function render(){
  const gl=(isKeeper()?[['Clean sheets',S.matches.filter(m=>m.cs).length,p.gG]]:[['Mål',tt.g,p.gG],['Assist',tt.a,p.gA]]).concat([['Økter per uke',wkS,p.gS]]).filter(x=>x[2]);
  $('goals').innerHTML=gl.length?gl.map(([n,v,g])=>`<div class="gl"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div><span class="v">${v} / ${esc(g)}</span></div>`).join(''):'<p class="empty" style="margin:0">Sett deg mål under «Rediger profil».</p>';
  const e=earned();$('bdSum').textContent=`${e.length} av ${BADGES.length} låst opp.`;
+ {const eb=BADGES.filter(b=>e.includes(b[0])).sort((a,b)=>((S.bdate||{})[b[0]]||'').localeCompare((S.bdate||{})[a[0]]||'')),sh=eb.slice(0,6);
+  $('bStrip').innerHTML=(sh.length?`<span class="bmini">${sh.map(([n,,,c,d])=>`<svg viewBox="0 0 66 72" aria-hidden="true"><path d="M33 2 63 19v34L33 70 3 53V19z" fill="${c}"/><g transform="translate(15 18) scale(1.5)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></g></svg>`).join('')}${eb.length>6?`<em>+${eb.length-6}</em>`:''}</span>`:'<span class="bnone">Ingen merker ennå</span>')+`<span class="bcnt">${e.length}/${BADGES.length} merker</span>`}
  $('badges').innerHTML=BADGES.map(([n,h,,c,d],i)=>`<div class="bd ${e.includes(n)?'':'off'}"><svg viewBox="0 0 66 72"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></linearGradient></defs><path d="M33 2 63 19v34L33 70 3 53V19z" fill="url(#bg${i})"/><path d="M33 8 58 22v28L33 64 8 50V22z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(15 18) scale(1.5)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></g></svg><b>${n}</b>${h}</div>`).join('');
  const teams=S.prof.teams||[],multi=teams.length>1;
  document.querySelectorAll('.tw').forEach(x=>x.hidden=!multi);
@@ -954,13 +966,13 @@ function reveal(t,before,after,o0,nb=[]){
  const fl=ov.querySelector('.flip');ov.addEventListener('pointermove',e=>{if(!ov.classList.contains('p5'))return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;fl.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`;fl.style.setProperty('--hx',(x+.5)*100+'%')});
  ov.addEventListener('click',e=>{if(e.target.id==='rvOk'){F.stop();ov.remove();if(nb.length)setTimeout(()=>{confetti();toast(`Nytt merke: ${nb[0]}!`)},250);return}if(!ov.classList.contains('p5'))end()});
 }
-const BIGB=['Måljeger','Gullkort','Testklar','Kampklar'];
+const BIGB=['Måljeger','Gullkort','Testklar','Kampklar','Et halvt år','Jernvilje','Ett år med ball','Hundre økter'];
 const WEEK=[
  {k:'mal',n:'Kampens helt',req:'Ukeskort: hattrick, 4 målpoeng i én kamp, eller 3 clean sheets på rad for keeper og forsvar',since:()=>{const hm=S.matches.filter(honest).sort((a,b)=>a.date.localeCompare(b.date));let b=hm.filter(m=>m.g>=3||m.g+m.a>=4).map(m=>m.date).pop()||null;for(let i=2;i<hm.length;i++)if(hm[i].cs&&hm[i-1].cs&&hm[i-2].cs&&(!b||hm[i].date>b))b=hm[i].date;return b}},
  {k:'rekord',n:'Rekordhopp',req:'Ukeskort: +5 på en test med trenerkode',since:()=>{let b=null;TESTS.forEach(t=>{const l=tlist(t.k);for(let i=1;i<l.length;i++){if(!l[i].ver)continue;const a=tRatingL(t,l.slice(0,i)),c=tRatingL(t,l.slice(0,i+1));if(a!=null&&c-a>=5&&(!b||l[i].date>b))b=l[i].date}});return b}},
  {k:'milep',n:'Milepæl',req:'Ukeskort: nå en stor milepæl (f.eks. 10 mål eller gullnivå)',since:()=>BIGB.map(x=>(S.bdate||{})[x]).filter(Boolean).sort().pop()||null}];
 const wkLeft=s=>Math.round((pd(addD(s,7))-pd(today()))/864e5);
-const wkActive=()=>WEEK.map(w=>({...w,s:w.since()})).filter(w=>w.s&&wkLeft(w.s)>0).sort((a,b)=>b.s.localeCompare(a.s));
+const wkActive=()=>WEEK.map(w=>{let x=w.since();if(DEMO&&(!x||wkLeft(x)<=0))x=addD(today(),-1);return{...w,s:x}}).filter(w=>w.s&&wkLeft(w.s)>0).sort((a,b)=>b.s.localeCompare(a.s));
 function trackBadges(){const e=earned();if(!S.bdate){S.bdate={};e.forEach(b=>S.bdate[b]='2000-01-01');save();return}let ch=false;e.forEach(b=>{if(!S.bdate[b]){S.bdate[b]=today();ch=true}});if(ch)save()}
 function testState(){return TESTS.map(t=>{const l=tlist(t.k),last=l[l.length-1],next=last?addD(last.date,25):null;return{t,last,next,ready:!next||next<=today()}})}
 const listNo=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
@@ -1092,6 +1104,8 @@ const leaveSample=()=>{if(S.sample){S={prof:S.prof,matches:[],ses:[],ci:{}}}};
 let fs;
 const setDay=(fn)=>{const t=today();S.ci[t]={...dayCi()};fn(S.ci[t]);save();render();const nb=celebrate();if(nb.length)toast(`Nytt merke: ${nb[0]}!`)};
 fs=chips($('fSleep'),[['6','6 t'],['7','7 t'],['8','8 t'],['9','9 t'],['10','10 t'],['11','11+ t']],'');
+$('bStrip').onclick=()=>{$('bSheet').hidden=false;document.body.style.overflow='hidden'};$('bX').onclick=$('bSheet').onclick=ev=>{if(ev.target.id==='bSheet'||ev.currentTarget.id==='bX'){$('bSheet').hidden=true;document.body.style.overflow=''}};
+$('demoRev').onclick=()=>{const t=TESTS[1];reveal(t,tRating(t)-6,tRating(t),ovr(cardStats())-2,[])};
 $('slRem').onclick=()=>$('sleepBlk').scrollIntoView({behavior:'smooth',block:'center'});
 $('fSleep').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDay(c=>c.sleep=+b.dataset.v)});
 // Kvitter ut tips
