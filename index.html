@@ -10,6 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +101,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--warn);outline-offse
 .rpe{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:6px 0}
 .rpe button{min-height:48px;border:0;border-radius:10px;font:800 15px Unbounded,sans-serif;color:#0a1033;cursor:pointer;opacity:.4;transition:transform .15s,opacity .15s}
 .rpe button[aria-pressed=true]{opacity:1;transform:scale(1.18);box-shadow:0 6px 18px -2px currentColor,0 0 0 2px #fff;position:relative;z-index:1}
-.rpelab{margin-top:8px;font-weight:700;font-size:17px}
+.rpelab{margin-top:8px;font-weight:700;font-size:17px;min-height:48px}.how{margin:4px 0 10px}.how summary{cursor:pointer;color:#9db4ff;font-weight:600}
+.rpedesc{display:block;font-weight:500;font-size:14px;color:var(--mut);margin-top:2px;line-height:1.4}
+.rpeleg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font-size:11.5px;color:var(--mut);text-align:center;line-height:1.3}.rpeleg b{display:block;color:var(--txt,#fff);font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:600 15px Outfit,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{background:linear-gradient(135deg,color-mix(in srgb,var(--kit) 80%,#fff),var(--kit));border-color:transparent;color:#fff;box-shadow:0 6px 18px -6px var(--glow)}
@@ -438,6 +441,12 @@ nav a{font-size:11px!important}
 @media(prefers-reduced-motion:reduce){.pcard::before{animation:none;display:none}}
 
 @media(prefers-reduced-motion:reduce){.ring .fg{transition:none}#knob{transition:none}.conf{display:none}.rpe button{transition:none}}
+
+ body.fresh #v-hjem .ex{display:none}
+ #slRem{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid rgba(160,140,255,.35);background:rgba(140,120,255,.12);color:#cfc6ff;font:600 14px Outfit,sans-serif;text-align:left;cursor:pointer}#slRem::before{content:'';width:8px;height:8px;border-radius:50%;background:#a08cff;flex:none}#slRem::after{content:'›';margin-left:auto;font-size:18px}#slRem[hidden]{display:none}
+ #sleepBlk{margin:10px 0 6px}.slp{border-color:rgba(160,140,255,.45);background:linear-gradient(135deg,rgba(140,120,255,.14),rgba(255,255,255,.03));padding-top:14px}.slpT{display:block;font:800 16px Unbounded,sans-serif;margin-bottom:10px} body:not(.newbie) #freshMsg{display:none}
+ #freshMsg{margin:0 0 14px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)} #freshMsg b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin-bottom:4px} #freshMsg span{color:var(--mut,#9aa6c8);font-size:14px;line-height:1.45}
+@media(min-width:760px){#freshMsg{column-span:all}}
 </style>
 </head>
 <body>
@@ -456,18 +465,20 @@ nav a{font-size:11px!important}
   <div class="board"><div><b id="sG">0</b><span id="bL1">Mål</span></div><div><b id="sA">0</b><span id="bL2">Assist</span></div><div><b id="sM">0</b><span>Kamper</span></div></div>
  </header>
  <div class="pad">
-  <div id="testRem"></div>
+  <div id="freshMsg"><b>Velkommen!</b><span>Start med å logge dagens økt.</span></div>
+  <div id="testRem" class="ex"></div>
   <div id="bkRem"></div>
+  <button type="button" id="slRem" hidden>Søvn i natt er ikke registrert</button>
   <div id="quick"></div>
-  <h2>Dagens påfyll</h2>
-  <div class="panel" id="fuel">
+  <div id="sleepBlk">
+  <div class="panel slp" id="fuel"><b class="slpT">Nattens søvn</b>
    <div class="sleepbox"><div class="rings" id="rings"></div>
-   <div><label style="margin-top:0">Søvn i natt</label><div class="chips" id="fSleep"></div></div></div>
-   <div class="tip" style="margin:16px 0 0"><div><b>Dagens mattips</b><span id="foodTip"></span></div></div>
-   <p class="note" style="margin:12px 0 0">I din alder trenger kroppen 9–10 timer søvn hver natt.</p>
-  </div>
-  <h2>Formmåler</h2>
-  <div class="gwrap"><div class="gauge"><svg viewBox="0 0 220 128" aria-hidden="true"><defs><linearGradient id="gg"><stop offset="0" stop-color="#4f7bff"/><stop offset=".32" stop-color="#22e07a"/><stop offset=".58" stop-color="#22e07a"/><stop offset=".7" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4757"/></linearGradient><filter id="gf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+   <div><div class="chips" id="fSleep"></div></div></div>
+   <div class="tip ex" style="margin:16px 0 0"><div><b>Dagens mattips</b><span id="foodTip"></span></div></div>
+   
+  </div></div>
+  <h2 class="ex">Formmåler</h2>
+  <div class="gwrap ex"><div class="gauge"><svg viewBox="0 0 220 128" aria-hidden="true"><defs><linearGradient id="gg"><stop offset="0" stop-color="#4f7bff"/><stop offset=".32" stop-color="#22e07a"/><stop offset=".58" stop-color="#22e07a"/><stop offset=".7" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff4757"/></linearGradient><filter id="gf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
    <path d="M20 112a90 90 0 0 1 180 0" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="20" stroke-linecap="round"/>
    <path d="M20 112a90 90 0 0 1 180 0" fill="none" stroke="url(#gg)" stroke-width="20" stroke-linecap="round" opacity=".5" filter="url(#gf)"/>
    <path d="M20 112a90 90 0 0 1 180 0" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"/>
@@ -475,24 +486,14 @@ nav a{font-size:11px!important}
    <div class="gc"><b id="wkLoad">0</b><span id="zoneLab">Passe</span></div></div>
   <div class="zones"><span>Rolig</span><span>Passe</span><span>Høy</span><span>For mye</span></div>
   <p class="note" id="ratioText"></p><p class="note" style="text-align:center;margin:4px 0 0">Belastning siste 7 dager</p></div>
-  <h2 style="margin-top:22px">Coachen</h2>
-  <div id="homeTips"></div>
-  <div class="streak"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 3 2.2 3.4C11 9 10.6 5.6 12 2z"/></svg><span class="num" id="stN">0</span><span id="stT">uker på rad med minst to økter</span></div>
-  <h2>Sesongmålene mine</h2>
-  <div class="panel goals" id="goals"></div>
-  <h2>Merker</h2>
-  <p class="note" id="bdSum"></p>
-  <div class="badges" id="badges"></div>
-  <h2 id="bkH">Sikkerhetskopi</h2>
-  <div class="panel bkp">
-   <p class="note" style="margin:0 0 10px" id="bkInfo"></p>
-   <button class="go" type="button" id="bkSave" style="width:100%;margin:0">Lagre sikkerhetskopi</button>
-   <label class="bkfile">Hent fra sikkerhetskopi<input type="file" id="bkFile" accept=".json,application/json,text/plain"></label>
-   <details style="margin-top:10px"><summary class="note" style="cursor:pointer">Annen måte: kopier som tekst</summary>
-    <textarea id="bk" rows="3" style="margin-top:8px"></textarea>
-    <div class="row"><button class="ghost" type="button" id="bkCopy">Kopier</button><button class="ghost" type="button" id="bkLoad">Hent inn tekst</button></div></details>
-   <p class="note" id="bkMsg" style="margin:8px 0 0"></p>
-  </div>
+  <h2 class="ex" style="margin-top:22px">Coachen</h2>
+  <div id="homeTips" class="ex"></div>
+  <div class="streak ex"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 3 2.2 3.4C11 9 10.6 5.6 12 2z"/></svg><span class="num" id="stN">0</span><span id="stT">uker på rad med minst to økter</span></div>
+  <h2 class="ex">Sesongmålene mine</h2>
+  <div class="panel goals ex" id="goals"></div>
+  <h2 class="ex">Merker</h2>
+  <p class="note ex" id="bdSum"></p>
+  <div class="badges ex" id="badges"></div>
  </div>
 </section>
 
@@ -523,6 +524,7 @@ nav a{font-size:11px!important}
  <form class="panel" id="sesForm">
   <div class="tw"><label>Lag</label><div class="chips" id="sTeam"></div></div>
   <label>Type</label><div class="chips" id="sType"></div>
+  <p class="note" style="margin:8px 0 0">Kamp? <a href="#kamper" style="color:#9db4ff;font-weight:600;text-decoration:none">Logg under Kamper</a></p>
   <div class="row"><div><label for="sDate">Dato</label><input id="sDate" type="date" required></div>
   <div><label for="sMin">Minutter</label><div class="mstep"><button type="button" data-m="-5" aria-label="5 minutter mindre">−</button><input id="sMin" type="number" inputmode="numeric" min="5" max="300" step="5" value="90" required><button type="button" data-m="5" aria-label="5 minutter mer">+</button></div></div></div>
   <label>Hvor tungt føltes det? (1–10)</label><div class="rpe" id="sRpe"></div><div class="rpelab" id="sRpeLab"></div>
@@ -530,9 +532,9 @@ nav a{font-size:11px!important}
   <button class="go" type="submit">Lagre økt</button>
  </form>
  <h2>Siste uker</h2>
- <div class="panel"><div class="weeks" id="weeks"></div><p class="note" style="margin:12px 0 0">Belastning = minutter × hvor tungt (1–10). Hver rad er sju dager.</p></div>
+ <div class="panel"><div class="weeks" id="weeks"></div><p class="note" style="margin:12px 0 0">Belastning = minutter × hvor tungt.</p></div>
  <div id="perTeamW"><h2>Fordelt på lag</h2>
- <div class="panel"><div class="weeks" id="perTeam"></div><p class="note" style="margin:12px 0 0">Siste 7 dager. Trenerne på hvert lag ser bare sin del, så vis dem gjerne totalen.</p></div></div>
+ <div class="panel"><div class="weeks" id="perTeam"></div><p class="note" style="margin:12px 0 0">Siste 7 dager.</p></div></div>
  <h2>Økter</h2>
  <ul class="list" id="sesList"></ul>
 </section>
@@ -544,13 +546,13 @@ nav a{font-size:11px!important}
  <p class="note tierinfo" id="posInfo" style="margin-top:12px;color:var(--ink)"></p>
  <p class="note tierinfo" id="tierInfo" style="margin-top:4px"></p>
  <h2>Kortdesign</h2>
- <p class="note" style="margin-top:-4px">Lås opp nye design ved å trene jevnt, forbedre testene og spille kamper. Statuskortene er vanskelige å få: de krever trenerkode på testene og mange uker med jevn trening. Økter du fører inn mer enn 3 dager etterpå, teller ikke på nivå og rekke. Trykk på et design for å bruke det. Ukeskort (stiplet) er sjeldne og varer i 7 dager. De kommer bare etter noe stort: hattrick, et rekordhopp på en test eller en stor milepæl.</p>
+ <p class="note" style="margin-top:-4px">Tren jevnt, ta testene og spill kamper for å låse opp nye design.</p><details class="how"><summary class="note">Slik fungerer det</summary><p class="note" style="margin:6px 0 0">Statuskortene er vanskelige å få: de krever trenerkode på testene og mange uker med jevn trening. Økter du fører inn mer enn 3 dager etterpå, teller ikke på nivå og rekke. Trykk på et design for å bruke det. Ukeskort (stiplet) er sjeldne og varer i 7 dager. De kommer bare etter noe stort: hattrick, et rekordhopp på en test eller en stor milepæl.</p></details>
  <div class="skins" id="skins"></div>
  <h2 id="testsH">Månedens tester</h2>
  <div id="testRem2"></div>
- <p class="note" style="margin-top:-4px">Gjør testene én gang i måneden, gjerne sammen med laget. <b>Ta dem på en kunstgressbane med fotballsko.</b> Like og gode forhold gir rettferdige tall og bedre resultater. Kortet ditt oppgraderes litt og litt etter hvert som du blir bedre: maks 3 poeng per test, eller 6 med trenerkode. Første test uten trenerkode gir maks 75. Treneren gir dere koden på testdagen. Det er deg selv du konkurrerer mot.</p>
+ <p class="note" style="margin-top:-4px">Én gang i måneden. <b>Kunstgress og fotballsko.</b> Jukser du, lurer du bare deg selv.</p><details class="how"><summary class="note">Slik fungerer det</summary><p class="note" style="margin:6px 0 0">Like forhold gir rettferdige tall. Kortet ditt oppgraderes litt og litt etter hvert som du blir bedre: maks 3 poeng per test, eller 6 med trenerkode. Første test uten trenerkode gir maks 75. Treneren gir dere koden på testdagen. Det er deg selv du konkurrerer mot.</p></details>
  <div id="tests"></div>
- <div class="panel"><b>Regnes ut automatisk</b><p class="note" style="margin:4px 0 0">UTH (utholdenhet) kommer fra hvor jevnt du har trent de siste fire ukene. KMP (kampform) kommer fra kampene, målene og assistene dine. INN (innsats) kommer fra innsjekk, kvitterte tips, uker på rad med trening og søvn. Søvnen teller også litt i UTH. Søvn kan bare registreres for i dag, og det er snittet over flere netter som teller.</p></div>
+ <details class="how"><summary class="note">Hvordan regnes UTH, KMP og INN ut?</summary><p class="note" style="margin:6px 0 0">UTH (utholdenhet) kommer fra hvor jevnt du har trent de siste fire ukene. KMP (kampform) kommer fra kampene, målene og assistene dine. INN (innsats) kommer fra innsjekk, kvitterte tips, uker på rad med trening og søvn. Søvnen teller også litt i UTH. Søvn kan bare registreres for i dag, og det er snittet over flere netter som teller.</p></details>
 </section>
 <section id="v-coach" class="pad" hidden>
  <h2>Hvordan har du det?</h2>
@@ -561,7 +563,7 @@ nav a{font-size:11px!important}
  </form>
  <h2>Coachen sier</h2>
  <div id="coachTips"></div>
- <p class="note">Tipsene lages på telefonen din ut fra det du logger. De bygger på råd fra Olympiatoppen, IOC (Den internasjonale olympiske komité) og Skadefri. Har du vondt over tid, snakk med trener, foreldre eller helsesykepleier.</p>
+ <p class="note">Har du vondt over tid, si fra til trener eller foreldre.</p>
 </section>
 </div>
 
@@ -592,7 +594,7 @@ nav a{font-size:11px!important}
   <label>Posisjon</label><div class="seg" id="posSeg"></div>
   <select id="pPos" hidden><option>Keeper</option><option>Forsvar</option><option>Midtbane</option><option>Angrep</option></select>
   <div class="row"><div><label for="pBy">Fødselsår</label><select id="pBy"><option value="">Velg</option></select></div><div><label for="pSx">Spiller på</label><select id="pSx"><option value="">Velg</option><option value="g">Guttelag</option><option value="j">Jentelag</option></select></div></div>
-  <p class="note" style="margin:6px 0 0">Alderen styrer hva som regnes som bra på kortet, så du sammenlignes bare med spillere på din alder.</p>
+  
  </div>
  <div class="fsec"><h3>Lagene mine</h3>
   <div id="pTeams"></div>
@@ -602,7 +604,16 @@ nav a{font-size:11px!important}
  <div class="fsec"><h3>Sesongmål</h3>
   <div class="row3"><div><label for="pGG" id="pGGl">Mål</label><input id="pGG" type="number" inputmode="numeric" min="0" max="99"></div><div><label for="pGA">Assist</label><input id="pGA" type="number" inputmode="numeric" min="0" max="99"></div><div><label for="pGS">Økter/uke</label><input id="pGS" type="number" inputmode="numeric" min="1" max="7"></div></div>
  </div>
- <p class="note" style="text-align:center">Bruk gjerne bare kallenavn. Ingenting sendes noe sted.</p>
+ <div class="fsec bkp" id="bkSec"><h3>Sikkerhetskopi</h3>
+   <p class="note" style="margin:0 0 10px" id="bkInfo"></p>
+   <button class="ghost" type="button" id="bkSave" style="width:100%;margin:0">Lagre sikkerhetskopi</button>
+   <label class="bkfile">Hent fra sikkerhetskopi<input type="file" id="bkFile" accept=".json,application/json,text/plain"></label>
+   <details style="margin-top:10px"><summary class="note" style="cursor:pointer">Annen måte: kopier som tekst</summary>
+    <textarea id="bk" rows="3" style="margin-top:8px"></textarea>
+    <div class="row"><button class="ghost" type="button" id="bkCopy">Kopier</button><button class="ghost" type="button" id="bkLoad">Hent inn tekst</button></div></details>
+   <p class="note" id="bkMsg" style="margin:8px 0 0"></p>
+ </div>
+ 
  </div>
  <div class="dfoot"><button class="go" value="ok">Lagre profil</button></div>
 </form></dialog>
@@ -610,7 +621,8 @@ nav a{font-size:11px!important}
 <script>
 {
 const KEY='draktlogg.v1';
-const RPE=['Veldig lett','Lett','Rolig','Middels','Ganske tungt','Tungt','Veldig tungt','Veldig, veldig tungt','Nesten maks','Helt maks'];
+const RPE=['Veldig lett','Lett','Rolig','Middels','Litt hardt','Hardt','Tungt','Veldig tungt','Nesten maks','Maks'];
+const RPED=['Som å gå en tur. Du kunne holdt på hele dagen.','Som en rolig oppvarming. Kroppen var helt uthvilt.','Du ble varm, men pusten var rolig.','Du svettet og pustet mer, men det gikk lett.','Du merket at du jobbet, og pusten gikk fort.','Du ble sliten innimellom og trengte pausene.','Beina var tunge mot slutten, og du var skikkelig sliten.','Du måtte presse deg for å fullføre.','Du ga nesten alt og var glad da det var ferdig.','Det hardeste du har gjort. Du hadde ingenting igjen.'];
 const RPEC=['#7fd6ff','#7fe0b0','#5fd17f','#a8e05a','#e6e24a','#ffd23a','#ffad2e','#ff7f3a','#ff5a44','#ff3b47'];
 const TYPES=['Fotballtrening','Kamp','Løping','Styrke','Annen idrett'];
 const pad=n=>String(n).padStart(2,'0');
@@ -644,7 +656,7 @@ const $=id=>document.getElementById(id);
 function rpePicker(el,lab,init,on){
  let v=init;
  el.innerHTML=RPEC.map((c,i)=>`<button type="button" style="background:${c}" aria-label="${i+1}: ${RPE[i]}" data-v="${i+1}">${i+1}</button>`).join('');
- const set=n=>{v=n;[...el.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===n));lab.textContent=n+' – '+RPE[n-1];on&&on()};
+ const set=n=>{v=n;[...el.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===n));lab.innerHTML=`${n} – ${RPE[n-1]}<small class="rpedesc">${RPED[n-1]}</small>`;on&&on()};
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.v)});
  set(init);return {get:()=>v,set};
 }
@@ -707,7 +719,7 @@ function coach(){
  if(ci.pain)return {c:'r',h:'Lytt til kroppen i dag',p:'Si fra til treneren og foreldrene dine om det som gjør vondt. Hold deg unna det som gjør vondt til det er sjekket. Det er smart, ikke svakt. Kroppsdeler som ikke er vonde, kan du gjerne trene rolig.',ideas:[]};
  if(reds>=3||hardRow>=3||z==='rød')return {c:'w',h:'Tid for en restitusjonsøkt',p:`${nick}du har jobbet knallhardt! ${reds>=3?reds+' tunge økter':'Mange harde dager'} på en uke er mye. Kroppen blir sterkere når den får hente seg inn, og en rolig økt i dag gjør deg klar til full fart igjen.`,ideas:pick2(RECOV)};
  if(z==='høy'||reds===2)return {c:'w',h:'Tren smart i dag',p:`${nick}det har vært en tøff uke. Tren gjerne, men hold intensiteten lav til middels, rundt 4–5 på skalaen. Teknikk og pasninger er perfekt i dag.`,ideas:[pick(RECOV),pick(BOOST)]};
- if(rest===0)return {c:'w',h:'Snart en fridag?',p:`${nick}du har trent hver dag denne uka. Det viser at du vil! Men 1–2 fridager i uka gjør at du holder deg skadefri og blir bedre over tid.`,ideas:[pick(RECOV)]};
+ if(rest===0)return {c:'w',h:'Snart en fridag?',p:`${nick}du har trent hver dag denne uken. Det viser at du vil! Men 1–2 fridager i uken gjør at du holder deg skadefri og blir bedre over tid.`,ideas:[pick(RECOV)]};
  if(z==='lav'||days<=2)return {c:'g',h:'Klar for mer!',p:`${nick}kroppen er uthvilt og klar. Hver ballberøring gjør deg bedre. Øk litt og litt, så tåler kroppen mer og mer.`,ideas:pick2(BOOST)};
  return {c:'g',h:'Full fart i dag!',p:`${nick}belastningen din er i balanse${d7.length?`, og du har ${d7.length} økter siste uke`:''}. Kjør på! Husk god oppvarming, for eksempel Skadefri-oppvarmingen.`,ideas:[pick(BOOST)]};
 }
@@ -722,19 +734,19 @@ function tips(){
  if(en!=null&&+en<=2)out.push(['w','Lite energi?','Spis til faste tider, også når du ikke er sulten. Hard trening kan ta bort matlysten. Kroppen din vokser og trener samtidig og trenger mye påfyll. Snakk med en voksen hvis du er sliten lenge.']);
  const p=S.prof,tt=tot();
  const tw=new Set(S.ses.filter(s=>s.date>addD(t,-7)&&s.team).map(s=>s.team));
- if(tw.size>=2&&(z==='høy'||z==='rød'))out.push(['w',`Du har vært med ${tw.size} lag denne uka`,'Trenerne ser bare sine egne økter. Vis dem totalen din, så kan dere sammen finne en rolig dag.']);
+ if(tw.size>=2&&(z==='høy'||z==='rød'))out.push(['w',`Du har vært med ${tw.size} lag denne uken`,'Trenerne ser bare sine egne økter. Vis dem totalen din, så kan dere sammen finne en rolig dag.']);
  if(p.gG&&tt.g<p.gG&&p.gG-tt.g<=3)out.push(['g','Snart i mål!',`Du er ${p.gG-tt.g} mål unna sesongmålet ditt på ${p.gG}. Fortsett å komme deg inn i boksen!`]);
  else if(p.gG&&tt.g>=p.gG)out.push(['g','Sesongmålet er nådd!',`${tt.g} mål! Sett et nytt mål under «Rediger profil», eller prøv å slå assist-målet.`]);
  const sk=streak();if(sk>=2)out.push(['g',`${sk} uker på rad – sterkt!`,'Du er jevn på trening, og det er jevnheten som gjør deg bedre. Fortsett sånn!']);
  const pool=[
- ['g','Frokost er en del av treninga','Grøt, brødskiver eller yoghurt med frukt gir krefter til skole og trening.'],
+ ['g','Frokost er en del av treningen','Grøt, brødskiver eller yoghurt med frukt gir krefter til skole og trening.'],
  ['g','Mat først','Vanlig mat gir alt du trenger. Kosttilskudd, proteinpulver og energidrikker trenger du ikke.'],
  ['g','Mellommåltid før trening','En banan, en brødskive eller en yoghurt en time før trening gir energi uten å ligge tungt i magen.'],
  ['g','All mat kan være idrettsmat','Kroppen din trenger mye energi. Bolle, kake eller is innimellom er helt greit, også for idrettsutøvere.'],
  ['g','Vann i bagen','Ta med flaske på trening og drikk litt i hver pause, også når det er kaldt.'],
  ['g','Samme leggetid hver dag','Legg deg og stå opp til omtrent samme tid hver dag, også i helgene. Da sover du bedre.'],
  ['g','Dagslys om morgenen','Kom deg ut i dagslys tidlig på dagen. Det hjelper deg å sovne lettere om kvelden.'],
- ['g','Kjølig og mørkt soverom','Et kjølig, mørkt og stille rom gir best søvn. La mobilen ligge utenfor senga.'],
+ ['g','Kjølig og mørkt soverom','Et kjølig, mørkt og stille rom gir best søvn. La mobilen ligge utenfor sengen.'],
  ['g','Skadefri-oppvarming','Oppvarming med styrke- og balanseøvelser kan forebygge omtrent halvparten av skadene. Skadefri-appen er gratis.'],
  ['g','Prøv andre idretter også','Litt variasjon med andre idretter gjør deg til en bedre og mer allsidig fotballspiller.'],
  ['g','Vokseverk?','Vondt i hæl eller under kneet er vanlig når du vokser fort. Si fra til trener og foreldre, så kan dere justere treningen.'],
@@ -744,8 +756,8 @@ function tips(){
  ['g','Skjermpause','Sjekk skjermtiden din i innstillingene på telefonen. Klarer du litt mindre enn forrige uke?'],
  ['g','Proffene skrur av','Mange proffer legger bort mobilen en time før de skal sove. Lyset fra skjermen gjør det vanskeligere å sovne.'],
  ['g','Ekte tall, ekte fremgang','Appen gir deg best tips når tallene er ærlige. Fører du inn feil, lurer du bare deg selv, og på banen blir det avslørt uansett.'],
- ['g','Hvile gjør deg bedre','Musklene blir sterkere i hvilen etter trening, ikke under. 1–2 fridager i uka er lurt.']];
- out.push(pool[n%pool.length],pool[(n+5)%pool.length]);
+ ['g','Hvile gjør deg bedre','Musklene blir sterkere i hvilen etter trening, ikke under. 1–2 fridager i uken er lurt.']];
+ out.forEach(x=>x.sit=1);out.push(pool[n%pool.length],pool[(n+5)%pool.length]);
  return out.slice(0,5);
 }
 function coachHtml(c){return `<div class="plan ${c.c}"><div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/></svg><span>Dagens forslag fra coachen</span></div><b>${esc(c.h)}</b><p>${esc(c.p)}</p>${c.ideas.map(([h,x])=>`<div class="idea"><strong>${esc(h)}</strong>${esc(x)}</div>`).join('')}<button type="button" class="ack light" data-ack="plan:${esc(c.h)}">Skjønner, coach!</button></div>`}
@@ -766,12 +778,12 @@ function render(){
  const r=st.ratio??1,pos=Math.max(2,Math.min(98,r<=0.8?r/0.8*32:r<=1.3?32+(r-0.8)/0.5*26:r<=1.5?58+(r-1.3)/0.2*12:70+Math.min(1,(r-1.5)/0.5)*30));
  {const an=Math.PI*(1-pos/100);const kn=$('knob');kn.setAttribute('cx',(110+90*Math.cos(an)).toFixed(1));kn.setAttribute('cy',(112-90*Math.sin(an)).toFixed(1));
  const ZL={ny:['Ny','#4f7bff'],lav:['Rolig','#4f7bff'],ok:['Passe','#22e07a'],høy:['Høy','#ffd23f'],rød:['For mye','#ff4757']}[z];const zl=$('zoneLab');zl.textContent=ZL[0];zl.style.background=ZL[1];zl.style.color=z==='lav'||z==='ny'||z==='rød'?'#fff':'#062012'}
- $('ratioText').textContent=st.ratio==null?'Logg økter i noen uker, så lærer måleren hva som er vanlig for deg.':`Snittet ditt per uke den siste måneden er ${Math.round(st.chronic)}. Denne uka er du på ${Math.round(r*100)} % av det.`+(z==='rød'?' Det er en brå økning.':'');
+ $('ratioText').textContent=st.ratio==null?'Logg økter i noen uker, så lærer måleren hva som er vanlig for deg.':`Snittet ditt per uke den siste måneden er ${Math.round(st.chronic)}. Denne uken er du på ${Math.round(r*100)} % av det.`+(z==='rød'?' Det er en brå økning.':'');
  const k=KITS[p.col||0];document.documentElement.style.setProperty('--kit',k[1]);document.documentElement.style.setProperty('--kit2',k[2]);
  
  const tt=tot(),sk=streak();$('stN').textContent=sk;$('stT').textContent=sk===1?'uke med minst to økter':'uker på rad med minst to økter';
  const wkS=S.ses.filter(s=>s.date>addD(today(),-7)).length;
- const gl=(isKeeper()?[['Clean sheets',S.matches.filter(m=>m.cs).length,p.gG]]:[['Mål',tt.g,p.gG],['Assist',tt.a,p.gA]]).concat([['Økter i uka',wkS,p.gS]]).filter(x=>x[2]);
+ const gl=(isKeeper()?[['Clean sheets',S.matches.filter(m=>m.cs).length,p.gG]]:[['Mål',tt.g,p.gG],['Assist',tt.a,p.gA]]).concat([['Økter per uke',wkS,p.gS]]).filter(x=>x[2]);
  $('goals').innerHTML=gl.length?gl.map(([n,v,g])=>`<div class="gl"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div><span class="v">${v} / ${esc(g)}</span></div>`).join(''):'<p class="empty" style="margin:0">Sett deg mål under «Rediger profil».</p>';
  const e=earned();$('bdSum').textContent=`${e.length} av ${BADGES.length} låst opp.`;
  $('badges').innerHTML=BADGES.map(([n,h,,c,d],i)=>`<div class="bd ${e.includes(n)?'':'off'}"><svg viewBox="0 0 66 72"><defs><linearGradient id="bg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></linearGradient></defs><path d="M33 2 63 19v34L33 70 3 53V19z" fill="url(#bg${i})"/><path d="M33 8 58 22v28L33 64 8 50V22z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(15 18) scale(1.5)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></g></svg><b>${n}</b>${h}</div>`).join('');
@@ -789,8 +801,17 @@ function render(){
  {const ft=FOOD[Math.floor(pd(today())/864e5)%FOOD.length];$('foodTip').textContent=ft;}
 }
  renderCard();
- const ak=acked(),c0=coach(),tp=tips().filter(x=>!ak.includes(x[1])),ch=ak.includes('plan:'+c0.h)?'':coachHtml(c0);
- $('homeTips').innerHTML=(ch+tipHtml(tp.slice(0,1)))||doneHtml;$('coachTips').innerHTML=(ch+tipHtml(tp))||doneHtml;
+ const U=usageDays(),lvl=U<3?0:U<10?1:2;document.body.classList.toggle('fresh',lvl===0&&!DEMO);document.body.classList.toggle('newbie',U===0&&!DEMO);
+ {const hr=new Date().getHours(),slept=!!(S.ci[today()]||{}).sleep,morn=hr>=4&&hr<12,sb=$('sleepBlk'),q=$('quick');
+  if(morn&&!slept)q.before(sb);else q.after(sb);
+  $('slRem').hidden=morn||slept||U===0;}
+ const ak=acked(),c0=coach(),all=tips().filter(x=>!ak.includes(x[1]));
+ // Færre tips i starten: nye får nesten ingen, så øker det med bruk. Generelle tips maks ett om dagen.
+ const sit=all.filter(x=>x.sit),gen=all.filter(x=>!x.sit).slice(0,1),imp=c0.c!=='g';
+ const tp=lvl===0?[...sit.filter(x=>x[0]==='w'),...(sit.length?[]:gen)].slice(0,1):lvl===1?[...sit,...gen].slice(0,1):[...sit,...gen].slice(0,2);
+ const showPlan=!ak.includes('plan:'+c0.h)&&(lvl===2||imp||(lvl===1&&new Date().getDay()%2===0)),ch=showPlan?coachHtml(c0):'';
+ const fresh=lvl===0?`<div class="done" style="justify-content:flex-start">Coachen blir kjent med deg. Logg økter og søvn noen dager, så kommer tipsene.</div>`:'';
+ $('homeTips').innerHTML=(ch||tipHtml(tp.slice(0,lvl===2?1:0)))||fresh||doneHtml;$('coachTips').innerHTML=(fresh+ch+tipHtml(tp))||doneHtml;
  const sm=[...S.matches].sort((a,b)=>b.date.localeCompare(a.date));
  $('matchSum').textContent=sm.length?`${ms.length} kamper i år, ${(ms.reduce((a,m)=>a+m.g+m.a,0)/Math.max(1,ms.length)).toFixed(1).replace('.',',')} målpoeng per kamp.`:'';
  $('matchList').innerHTML=sm.length?sm.map(m=>`<li><div><div class="t">${esc(m.opp)}${tg(m)}</div><div class="d">${fmt(m.date)}, ${m.min} min</div></div><div class="s">${m.cs?'<span class="csb">Clean sheet</span>':''}${m.cs!=null&&!m.g&&!m.a&&!m.cs?'–':''}${m.g||m.a||m.cs==null?' '+m.g+' + '+m.a:''}</div><button class="x" data-del="m" data-id="${esc(m.id)}" aria-label="Slett kamp">×</button></li>`).join(''):'<li class="empty">Ingen kamper ennå. Legg inn den første over.</li>';
@@ -837,7 +858,7 @@ ${[0,1,2,3,4].map(i=>`<path d="M${68+i*50} 66l-7 14h14z" fill="#ff7a1a"/><text x
 <circle cx="24" cy="60" r="6" fill="#fff" stroke="#111"/></svg>`;
 const TESTS=[
  {k:'far',n:'Fart',ab:'FAR',f:[{k:'v',lab:'Tid på 20 meter',u:'sek',min:2.5,max:6,step:0.01,rate:v=>sprintR(v,20)},{k:'f40',lab:'Tid på 40 meter',u:'sek',min:4.5,max:11,step:0.01,rate:v=>sprintR(v,40)}],fig:SPRINT,
-  how:['Mål opp 40 meter, helst på kunstgress. Kjegler ved 0, 20 og 40 meter.','Start stillestående med fremste fot bak streken. Ingen tilløp.','Spurt helt til 40 meter. Én tidtaker står ved 20 m og én ved 40 m.','Klokka starter når du beveger deg og stopper når brystet passerer streken.','To forsøk med 3 minutters pause. Skriv inn beste tid.']},
+  how:['Mål opp 40 meter, helst på kunstgress. Kjegler ved 0, 20 og 40 meter.','Start stillestående med fremste fot bak streken. Ingen tilløp.','Spurt helt til 40 meter. Én tidtaker står ved 20 m og én ved 40 m.','Klokken starter når du beveger deg og stopper når brystet passerer streken.','To forsøk med 3 minutters pause. Skriv inn beste tid.']},
  {k:'dri',n:'Dribling og triksing',ab:'DRI',f:[{k:'v',lab:'Tid på slalåmløypa',u:'sek',min:6,max:40,step:0.1,rate:v=>zR(v,ageMed('dri'),1.0,true)},{k:'tr',lab:'Triksing (beste av 3 forsøk)',u:'stk',min:0,max:2000,step:1,rate:v=>zR(Math.log(v+1),Math.log(ageMed('tr')+1),0.7,false)}],fig:SLALOM,
   how:['Løype: 5 kjegler på rett linje, 2 meter mellom hver (2, 4, 6, 8 og 10 m fra start).','Tiden starter på første berøring. Første kjegle på høyre side, så annenhver side.','Rund siste kjegle og slalåm tilbake. Tiden stopper når ballen passerer startstreken.','Veltet eller hoppet over kjegle gir ugyldig forsøk. To forsøk, skriv inn beste.','Triksing: Alle kroppsdeler unntatt armer og hender. Tell berøringer før ballen treffer bakken. Tre forsøk, skriv inn beste.']},
  {k:'sku',n:'Skudd',ab:'SKU',f:[{k:'v',lab:'Treff i hjørnene av 10 skudd',u:'treff',min:0,max:10,step:1,rate:v=>[43,52,61,70,77,84,90,95,98,99,99][Math.round(v)]}],fig:SHOT,
@@ -945,8 +966,9 @@ const listNo=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length
 function icsDl(date,names){const d=date.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FotballApp//NO','BEGIN:VEVENT','UID:fa-'+d+'-'+Math.random().toString(36).slice(2)+'@fotballapp','DTSTAMP:'+st,'DTSTART:'+d+'T170000','DTEND:'+d+'T173000','SUMMARY:FotballApp: ny test er klar','DESCRIPTION:'+names.replace(/,/g,'\\,')+' kan tas nå. Åpne FotballApp og se om kortet ditt blir oppgradert!','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Ny test er klar i FotballApp','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='fotballapp-test.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Åpne filen for å legge påminnelsen i kalenderen.')}
+const usageDays=()=>new Set([...S.ses.map(x=>x.date),...S.matches.map(x=>x.date),...Object.keys(S.ci||{})]).size;
 function renderTestRem(){const st=testState(),rd=st.filter(x=>x.ready),none=st.every(x=>!x.last),fut=st.filter(x=>!x.ready).sort((a,b)=>a.next.localeCompare(b.next));
- const k=$('kDot');k.hidden=!rd.length;k.textContent=rd.length;
+ const k=$('kDot');k.hidden=!rd.length||(none&&usageDays()<3);k.textContent=rd.length;
  let h='';
  if(none)h=`<div class="trem on"><b>Ta de første testene dine!</b><span>Fem korte tester gir deg tallene på spillerkortet. Gjør dem gjerne sammen med laget.</span>`;
  else if(rd.length)h=`<div class="trem on"><b>${rd.length===1?'En ny test er klar!':rd.length===TESTS.length?'Alle testene er klare!':rd.length+' nye tester er klare!'}</b><span>${rd.length===TESTS.length?'Alle fem':listNo(rd.map(x=>x.t.n))} kan tas nå. Blir kortet ditt oppgradert?</span>`;
@@ -973,7 +995,7 @@ function renderCard(){
   return `<div class="test"><div class="th"><b>${t.n}</b><span class="rt">${r??'–'}${pr!=null&&r>pr?`<span class="up">+${r-pr}</span>`:''}</span></div>
   <div class="note">${last?`Sist (${fmt(last.date)}): ${esc(lastTxt)}${last.ver?'. Trenertestet':''}`:'Ikke testet ennå'}</div>
   <details><summary>Slik gjør du testen</summary>${t.fig||''}<ol>${t.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
-  ${locked?`<div class="lock">Neste test kan gjøres fra ${fmt(next)}</div>`:`<form data-t="${t.k}">${t.f.map(f=>`<label class="chk" style="font-weight:600">${f.lab}</label><input type="number" inputmode="decimal" data-f="${f.k}" step="${f.step}" min="${f.min}" max="${f.max}" ${t.f.length>1?'':'required'} aria-label="${f.lab}" placeholder="${f.u}">`).join('')}<label class="chk" style="font-weight:600">Trenerkode (valgfritt)</label><input data-code inputmode="numeric" maxlength="4" placeholder="Fås av treneren på testdagen" autocomplete="off"><button class="go">Lagre</button><p class="note honest">Skriv inn ekte tall. Da får du riktig kort og riktige tips. Jukser du, lurer du bare deg selv, og banen avslører det uansett.</p></form>`}</div>`}).join('');
+  ${locked?`<div class="lock">Neste test kan gjøres fra ${fmt(next)}</div>`:`<form data-t="${t.k}">${t.f.map(f=>`<label class="chk" style="font-weight:600">${f.lab}</label><input type="number" inputmode="decimal" data-f="${f.k}" step="${f.step}" min="${f.min}" max="${f.max}" ${t.f.length>1?'':'required'} aria-label="${f.lab}" placeholder="${f.u}">`).join('')}<label class="chk" style="font-weight:600">Trenerkode (valgfritt)</label><input data-code inputmode="numeric" maxlength="4" placeholder="Fås av treneren på testdagen" autocomplete="off"><button class="go">Lagre</button></form>`}</div>`}).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(!b||b.getAttribute('aria-disabled'))return;S.prof.skin=b.dataset.skin;S.prof.skinAt=today();save();render()});
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-t]');if(!f)return;e.preventDefault();const t=TESTS.find(x=>x.k===f.dataset.t),val={};
@@ -1037,7 +1059,7 @@ function showSkins(){const all=[...SKINS.map(x=>x.k==='tier'?{k:'gull',n:'Gull',
  const show=()=>{const x=all[i%all.length];$('susCard').innerHTML=$('pcard').innerHTML;const c=$('susCard').querySelector('.pcard');c.className='pcard '+x.k;c.querySelector('.tier').textContent=x.n;c.querySelector('.wkr')?.remove();$('susN').textContent=x.n+(x.st?' · Status':'')+(WEEK.includes(x)?' · Ukeskort':'');$('susR').textContent=x.req.replace(/^Ukeskort: /,'')};
  show();const tm=setInterval(()=>{i++;show()},3000);o.addEventListener('click',e=>{if(e.target.closest('.dx')){clearInterval(tm);o.remove();return}i++;show()})}
 const TOUR=[['hjem','Profil','Spilleren fører økter, kamper og søvn på noen sekunder. Alt lagres bare på telefonen. Ingen konto, ingen reklame og ingen deling.'],
- ['trening','Belastning','Minutter × hvor tungt økta føltes. Appen varsler når belastningen øker for brått, noe som øker skaderisikoen hos unge.'],
+ ['trening','Belastning','Minutter × hvor tungt økten føltes. Appen varsler når belastningen øker for brått, noe som øker skaderisikoen hos unge.'],
  ['kamper','Kamper','Mål, assist og spilletid gir kampform på kortet. Sesongmål holder motivasjonen oppe.'],
  ['coach','Coachen','Oppmuntrende tips om søvn, mat og hvile, bygget på råd fra Olympiatoppen, IOC og Skadefri. Aldri telling av kalorier.'],
  ['kort','Spillerkortet','Kortet bygger på ekte tester én gang i måneden, sammenlignet med jevngamle. Trenerkode og grenser for hvor fort tallene kan stige gjør juks vanskelig.']];
@@ -1069,6 +1091,7 @@ const leaveSample=()=>{if(S.sample){S={prof:S.prof,matches:[],ses:[],ci:{}}}};
 let fs;
 const setDay=(fn)=>{const t=today();S.ci[t]={...dayCi()};fn(S.ci[t]);save();render();const nb=celebrate();if(nb.length)toast(`Nytt merke: ${nb[0]}!`)};
 fs=chips($('fSleep'),[['6','6 t'],['7','7 t'],['8','8 t'],['9','9 t'],['10','10 t'],['11','11+ t']],'');
+$('slRem').onclick=()=>$('sleepBlk').scrollIntoView({behavior:'smooth',block:'center'});
 $('fSleep').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDay(c=>c.sleep=+b.dataset.v)});
 // Kvitter ut tips
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ack]');if(!b)return;const t=today();S.ack=S.ack||{};
@@ -1097,9 +1120,9 @@ $('matchForm').addEventListener('submit',e=>{e.preventDefault();const u=snap();l
  $('dlgX').addEventListener('click',()=>dl.close());}
 // Økt
 $('sDate').value=today();
-const ty=chips($('sType'),TYPES.map(x=>[x,x]),'Fotballtrening');
+const ty=chips($('sType'),TYPES.filter(x=>x!=='Kamp').map(x=>[x,x]),'Fotballtrening');
 let sr=null;
-const calc=()=>{if(sr)$('sCalc').textContent=`Belastning for økta: ${(+$('sMin').value||0)*sr.get()}`};
+const calc=()=>{if(sr)$('sCalc').textContent=`Belastning for økten: ${(+$('sMin').value||0)*sr.get()}`};
 sr=rpePicker($('sRpe'),$('sRpeLab'),5,calc);
 $('sMin').addEventListener('input',calc);calc();
 const TDEF={Fotballtrening:90,Kamp:70,'Løping':30,Styrke:45,'Annen idrett':60};let minDirty=false;
@@ -1149,7 +1172,7 @@ const cEnd=()=>{$('crop').hidden=true;if(C.url)URL.revokeObjectURL(C.url);C.url=
 $('cropNo').addEventListener('click',()=>{cEnd();$('pAvMsg').textContent='Bildet blir bare lagret på denne telefonen.'});
 $('cropOk').addEventListener('click',()=>{const n=320,c=document.createElement('canvas');c.width=c.height=n;const sc=cBase()*C.z;
  c.getContext('2d').drawImage(C.im,-C.x/sc,-C.y/sc,C.V/sc,C.V/sc,0,0,n,n);photo=c.toDataURL('image/jpeg',.85);cEnd();paintAv();$('pAvMsg').textContent='Bildet er klart. Trykk «Lagre profil».'});const addPending=()=>{const v=$('pTeamNew').value.trim();if(v){addT(v);$('pTeamNew').value=''}return [...tmp]};
-const paintT=()=>{$('pTeams').innerHTML=tmp.map((n,i)=>`<div class="tl"><span>${esc(n)}</span><button type="button" class="x" data-ti="${i}" aria-label="Fjern ${esc(n)}">×</button></div>`).join('')||'<p class="note" style="margin:0 0 8px">Legg til lagene du spiller eller trener med.</p>'};
+const paintT=()=>{$('pTeams').innerHTML=tmp.map((n,i)=>`<div class="tl"><span>${esc(n)}</span><button type="button" class="x" data-ti="${i}" aria-label="Fjern ${esc(n)}">×</button></div>`).join('')||''};
 const addT=n=>{n=n.trim().slice(0,24);if(n&&!tmp.includes(n)&&tmp.length<8){tmp.push(n);paintT()}};
 $('pTeams').addEventListener('click',e=>{const b=e.target.closest('[data-ti]');if(b){tmp.splice(+b.dataset.ti,1);paintT()}});
 $('pTeamAdd').addEventListener('click',()=>{addT($('pTeamNew').value);$('pTeamNew').value=''});
@@ -1164,9 +1187,9 @@ let qPick=null;
 function quickTpl(){const seen=new Set(),out=[];for(const x of [...S.ses].filter(s=>s.type!=='Kamp').sort((a,b)=>(b.at||0)-(a.at||0)||b.date.localeCompare(a.date))){const k=x.team+'|'+x.type+'|'+x.min;if(seen.has(k))continue;seen.add(k);out.push({team:x.team,type:x.type,min:x.min});if(out.length===3)break}
  if(!out.length)out.push({team:(S.prof.teams||[])[0]||'',type:'Fotballtrening',min:90});return out}
 function renderQuick(){const t=today(),done=S.ses.filter(s=>s.date===t),tp=quickTpl();
- const head=done.length?`<b>Dagens økt er logget ✓</b><span>${done.map(d=>`${esc(d.type)} ${d.min} min, ${d.rpe}/10`).join(' · ')}. Trente du mer i dag? Trykk på en økt til.</span>`:`<b>Logg dagens økt</b><span>Trykk på økta, og velg hvor tung den føltes.</span>`;
- $('quick').innerHTML=`<div class="trem qk">${head}<div class="qtpl">${tp.map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="${qPick===i}">${esc(x.type)}<small>${x.min} min${x.team?' · '+esc(x.team):''}</small></button>`).join('')}<a href="#trening" class="qoth">Annet …</a></div>
- ${qPick!=null?`<p class="note" style="margin:6px 0 0">Hvor tungt føltes det? Trykk et tall for å lagre.</p><div class="rpe qrpe">${RPEC.map((c,i)=>`<button type="button" style="background:${c};opacity:1" data-r="${i+1}" aria-label="${i+1}: ${RPE[i]}">${i+1}</button>`).join('')}</div>`:''}</div>`;
+ const head=done.length?`<b>Dagens økt er logget ✓</b><span>${done.map(d=>`${esc(d.type)} ${d.min} min, ${d.rpe}/10`).join(' · ')}. Trente du mer i dag? Trykk på en økt til.</span>`:`<b>Logg dagens økt</b>`;
+ $('quick').innerHTML=`<div class="trem qk">${head}<div class="qtpl">${tp.map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="${qPick===i}">${esc(x.type)}<small>${x.min} min${x.team?' · '+esc(x.team):''}</small></button>`).join('')}<a href="#kamper" class="qoth qkamp">Kamp</a><a href="#trening" class="qoth">Annet …</a></div>
+ ${qPick!=null?`<p class="note" style="margin:6px 0 0">Hvor tungt? Trykk for å lagre.</p><div class="rpe qrpe">${RPEC.map((c,i)=>`<button type="button" style="background:${c};opacity:1" data-r="${i+1}" aria-label="${i+1}: ${RPE[i]}">${i+1}</button>`).join('')}</div><div class="rpeleg"><span><b>1–3</b>Lett og rolig</span><span><b>4–6</b>Svettet og jobbet</span><span><b>7–8</b>Tungt, måtte presse deg</span><span><b>9–10</b>Ga alt</span></div>`:''}</div>`;
  $('quick').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qPick=qPick===+b.dataset.q?null:+b.dataset.q;renderQuick()});
  $('quick').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=tp[qPick],u=snap();leaveSample();const s={id:uid(),team:x.team,type:x.type,min:x.min,rpe:+b.dataset.r,date:t,at:Date.now()};S.ses.push(s);qPick=null;save();render();const nb=celebrate();toast(nb.length?`Nytt merke: ${nb[0]}!`:`Økt lagret: ${s.min*s.rpe} i belastning. Bra jobba!`,u)});
 }
@@ -1181,7 +1204,7 @@ $('bkFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return
 $('bkCopy').addEventListener('click',async()=>{$('bk').value=JSON.stringify(S);try{await navigator.clipboard.writeText($('bk').value);S.lastBk=today();save();render();$('bkMsg').textContent='Kopiert. Lim den inn i et notat eller send den til deg selv.'}catch(e){$('bk').select();$('bkMsg').textContent='Teksten er markert. Kopier den selv.'}});
 $('bkLoad').addEventListener('click',()=>{try{restore(JSON.parse($('bk').value));$('bkMsg').textContent='Hentet inn.'}catch(e){$('bkMsg').textContent='Teksten ser ikke ut som en sikkerhetskopi fra appen. Lim inn hele teksten.'}});
 function renderBk(){const has=S.ses.length>=3||Object.keys(S.tests||{}).length||S.matches.length>=2,age=S.lastBk?Math.round((pd(today())-pd(S.lastBk))/864e5):null;
- $('bkInfo').innerHTML=(S.lastBk?`Sist lagret: <b>${fmt(S.lastBk)}</b>${age>0?` (${age} ${age===1?'dag':'dager'} siden)`:''}. `:'<b>Aldri lagret.</b> ')+'Alt ligger bare på denne telefonen. På iPhone velger du «Arkiver i Filer» eller sender filen til deg selv.';
+ $('bkInfo').innerHTML=(S.lastBk?`Sist lagret: <b>${fmt(S.lastBk)}</b>${age>0?` (${age} ${age===1?'dag':'dager'} siden)`:''}. `:'<b>Aldri lagret.</b> ')+'Alt ligger bare på denne telefonen.';
  const due=has&&(age==null||age>=14)&&!(S.bkSnooze&&S.bkSnooze>addD(today(),-3));
  $('bkRem').innerHTML=due?`<div class="trem bk"><b>${age==null?'Ta din første sikkerhetskopi':'Tid for ny sikkerhetskopi'}</b><span>Mister du telefonen, mister du kortet, testene og merkene dine. Det tar 10 sekunder.</span><div class="tremb"><button type="button" class="go" id="bkNow">Lagre nå</button><button type="button" class="ghost" id="bkLater">Senere</button></div></div>`:'';
  if(due){$('bkNow').onclick=doBackup;$('bkLater').onclick=()=>{S.bkSnooze=today();save();render()}}}
