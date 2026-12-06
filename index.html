@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -502,7 +503,7 @@ nav a{font-size:11px!important}
  <h2>Ny kamp</h2>
  <form class="panel" id="matchForm">
   <div class="tw"><label>Lag</label><div class="chips" id="mTeam"></div></div>
-  <label for="mOpp">Motstander</label><input id="mOpp" required maxlength="40" placeholder="F.eks. Strindheim">
+  <label for="mOpp">Motstander</label><input id="mOpp" required maxlength="40" placeholder="F.eks. Sotra">
   <div class="row"><div><label for="mDate">Dato</label><input id="mDate" type="date" required></div>
   <div><label for="mMin">Minutter spilt</label><div class="mstep"><button type="button" data-m="-5" aria-label="5 minutter mindre">−</button><input id="mMin" type="number" inputmode="numeric" min="0" max="120" step="5" value="70" required><button type="button" data-m="5" aria-label="5 minutter mer">+</button></div></div></div>
   <div id="csRow" hidden><label>Holdt du nullen?</label><div class="chips" id="mCs"><button type="button" data-cs="1" aria-pressed="false">Ja, clean sheet</button><button type="button" data-cs="0" aria-pressed="true">Nei</button></div></div>
