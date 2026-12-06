@@ -16,6 +16,7 @@
 
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -471,6 +472,14 @@ nav a{font-size:11px!important}
  .obskip{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut);font:inherit;font-size:14px;cursor:pointer}
  .obchips{display:flex;flex-wrap:wrap;gap:8px}.obchips button{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:600 15px Outfit,sans-serif;cursor:pointer}.obchips button[aria-pressed=true]{background:var(--kit,#3d6bff);border-color:transparent}
  .obq{display:grid;gap:8px}.obq button{text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:600 15px Outfit,sans-serif;cursor:pointer}.obq button small{display:block;color:var(--mut);font-weight:500}.obq button[aria-pressed=true]{border-color:var(--kit,#3d6bff);background:rgba(61,107,255,.18)}
+
+ .fc{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 38%,#4a2e14,#050816 62%);animation:fcBg .5s ease-out both;cursor:pointer}
+ .fc .fcw{width:300px;margin:-36px 0;transform:scale(.8)}.fc .pcard{width:100%;margin:0;animation:fcIn 1.4s cubic-bezier(.2,.8,.2,1) .2s both;box-shadow:0 0 60px rgba(208,138,69,.55)}
+ .fc h2{margin:0;font:800 24px Unbounded,sans-serif;animation:fcTx .6s ease-out 1.3s both}
+ .fc p{margin:0;max-width:300px;color:var(--mut);animation:fcTx .6s ease-out 1.6s both}
+ .fc .go{width:auto;min-width:200px;padding-left:40px;padding-right:40px;animation:fcTx .6s ease-out 1.9s both}
+ @keyframes fcBg{from{opacity:0}}@keyframes fcIn{0%{opacity:0;transform:perspective(800px) translateY(40px) rotateY(160deg) scale(.7)}70%{opacity:1;transform:perspective(800px) rotateY(-8deg) scale(1.04)}100%{transform:none}}@keyframes fcTx{from{opacity:0;transform:translateY(10px)}}
+ @media(prefers-reduced-motion:reduce){.fc,.fc *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -846,7 +855,7 @@ function render(){
  renderCard();
  const U=usageDays(),lvl=U<3?0:U<10?1:2;document.body.classList.toggle('fresh',lvl===0&&!DEMO);document.body.classList.toggle('newbie',U===0&&!DEMO);
  {const hr=new Date().getHours(),slept=!!(S.ci[today()]||{}).sleep,morn=hr>=4&&hr<12,sb=$('sleepBlk'),q=$('quick');
-  if(morn&&!slept)q.before(sb);else q.after(sb);sb.hidden=slept;$('ciForm').hidden=dayCi().energy!=null;renderPain();renderEve();
+  if(morn&&!slept)q.before(sb);else q.after(sb);sb.hidden=slept;$('ciForm').hidden=dayCi().energy!=null;renderPain();renderEve();if(!DEMO&&!S.firstCard&&usageDays()>0){S.firstCard=today();save();setTimeout(firstCard,700)}
   $('slRem').hidden=morn||slept||U===0;}
  const ak=acked(),c0=coach(),all=tips().filter(x=>!ak.includes(x[1]));
  // Færre tips i starten: nye får nesten ingen, så øker det med bruk. Generelle tips maks ett om dagen.
@@ -1283,6 +1292,9 @@ function eveOpen(){const t=today(),tp=quickTpl(),steps=[];
  });
  if(!steps.length)return;steps[steps.length-1].last='Ferdig';
  sheet(steps,()=>{save();render();const nb=celebrate();toast(nb.length?`Nytt merke: ${nb[0]}!`:'Kveldsinnsjekk ferdig. Sov godt!')})}
+function firstCard(){const p=S.prof,[tc,tn]=tier(),o=document.createElement('div');o.className='fc';
+ o.innerHTML=`<div class="fcw"><div class="pcard ${tc}"><i class="foil"></i><i class="glint"></i><div class="tp"><div><div class="ovr">?</div><div class="pos">${POSAB[p.pos]||'MID'}</div><div class="tier">${tn}</div></div><div class="ph">${esc(p.no||'?')}</div></div><div class="nm">${esc(p.nick||'Spiller')}</div><div class="st">${['FAR','UTH','DRI','FYS','SKU','PAS','KMP','INN'].map(k=>`<div><b>?</b>${k}</div>`).join('')}</div></div></div><h2>Ditt første kort!</h2><p>Kortet blir bedre jo mer du trener, tar testene og spiller kamper.</p><button type="button" class="go">Kult!</button>`;
+ document.body.appendChild(o);const t0=Date.now();o.addEventListener('click',e=>{if(e.target.closest('.go')||Date.now()-t0>2200)o.remove()})}
 function openOnboard(){const cy=new Date().getFullYear(),P={};
  sheet([
   {h:'Velkommen til FotballApp!',sub:'Tre raske steg, så er du i gang.',skip:'Hopp over oppstarten',skipAll:1,body:()=>`<label style="margin-top:0" for="obNick">Kallenavn</label><input id="obNick" maxlength="18" placeholder="F.eks. Ola" value="${esc(P.nick||'')}"><label for="obNo">Draktnummer</label><input id="obNo" type="number" inputmode="numeric" min="1" max="99" placeholder="#" value="${esc(P.no||'')}">`,
@@ -1292,6 +1304,7 @@ function openOnboard(){const cy=new Date().getFullYear(),P={};
   {h:'Hvilket lag spiller du på?',sub:'Skriv navnet på laget ditt. Du kan legge til flere lag senere.',last:'Start',body:()=>`<input id="obTeam" maxlength="24" placeholder="Navnet på laget" value="${esc(P.team||'')}">`,
    save:o=>{P.team=o.querySelector('#obTeam').value.trim().slice(0,24)}}
  ],()=>{if(P.nick){S.prof={...S.prof,nick:P.nick,no:P.no,pos:P.pos||S.prof.pos,by:P.by||'',sx:P.sx||'',teams:P.team?[P.team]:(S.prof.teams||[])};S.start=S.start||today();save()}render()})}
+if(!S.firstCard&&usageDays()>0)S.firstCard='før';
 render();prevB=earned();route();
 if(firstRun)openOnboard();
 }
