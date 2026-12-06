@@ -662,7 +662,7 @@ const TYPES=['Fotballtrening','Kamp','Løping','Styrke','Aktivitet på skolen','
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const APPV='1.3';
+const APPV='1.4';
 const today=()=>ds(new Date());
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -891,7 +891,7 @@ const SPRINT=FIGW('0 0 320 160',`<line x1="8" y1="18" x2="312" y2="18" stroke="#
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#ffe27a"/></marker></defs>
 <path d="M38 24V112" stroke="#ffe27a" stroke-width="2.5" marker-end="url(#ar)"/><path d="M58 132H282" stroke="#ffe27a" stroke-width="2.5" marker-end="url(#ar)"/>
 ${CONE(50,18)}${CONE(50,120)}${CONE(290,120)}
-<text x="24" y="70" fill="#fff" font-size="12" text-anchor="middle" font-family="Outfit,sans-serif" transform="rotate(-90 24 70)">Kort sprint 16,5 m</text>${TX(170,150,'Lang sprint 40,3 m','middle',12)}${TX(170,90,'16-meteren','middle',11)}`,'Sprint på 16-meteren: 16,5 og 40,3 meter');
+<text x="24" y="70" fill="#fff" font-size="12" text-anchor="middle" font-family="Outfit,sans-serif" transform="rotate(-90 24 70)">Kort sprint 16 m</text>${TX(170,150,'Lang sprint 40,3 m','middle',12)}${TX(170,90,'16-meteren','middle',11)}`,'Sprint på 16-meteren: 16 og 40,3 meter');
 const SHOT=FIGW('0 0 320 150',`<line x1="10" y1="22" x2="310" y2="22" stroke="#fff" stroke-width="2"/><rect x="100" y="10" width="120" height="12" fill="none" stroke="#fff" stroke-width="3"/>
 <rect x="101.5" y="11.5" width="24" height="9" fill="#ffe27a" opacity=".85"/><rect x="194.5" y="11.5" width="24" height="9" fill="#ffe27a" opacity=".85"/>
 ${CONE(126,36)}${CONE(194,36)}${TX(113,50,'1,5 m')}${TX(207,50,'1,5 m')}${TX(160,64,'Treff mellom stolpe og kjegle')}
@@ -919,8 +919,8 @@ ${[0,1,2,3,4].map(i=>`<path d="M${68+i*50} 66l-7 14h14z" fill="#ff7a1a"/><text x
 <path d="M24 60 C 44 60, 50 44, 68 44 S 92 76, 118 76 S 142 44, 168 44 S 192 76, 218 76 S 242 44, 268 44 S 300 58, 286 70" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="1 0" opacity=".9"/>
 <circle cx="24" cy="60" r="6" fill="#fff" stroke="#111"/></svg>`;
 const TESTS=[
- {k:'far',n:'Fart',ab:'FAR',f:[{k:'v',lab:'Tid på 16,5 meter',u:'sek',min:2,max:5.5,step:0.01,rate:v=>sprintR(v,16)},{k:'f40',lab:'Tid på 40,3 meter',u:'sek',min:4.5,max:11,step:0.01,rate:v=>sprintR(v,40)}],fig:SPRINT,
-  how:['Bruk 16-meteren på en 11er-bane, så slipper du å måle. Helst kunstgress og fotballsko.','Kort sprint, 16,5 m: Start på mållinjen i hjørnet av 16-meteren og løp langs kanten ut til 16-meterstreken.','Lang sprint, 40,3 m: Start i det ene hjørnet av 16-meterstreken og løp langs streken til det andre hjørnet.','Start stillestående med fremste fot bak streken. Klokken starter når du beveger deg og stopper når brystet passerer streken.','To forsøk på hver med 3 minutters pause. Skriv inn beste tid.']},
+ {k:'far',n:'Fart',ab:'FAR',f:[{k:'v',lab:'Tid på 16 meter',u:'sek',min:2,max:5.5,step:0.01,rate:v=>sprintR(v,16)},{k:'f40',lab:'Tid på 40,3 meter',u:'sek',min:4.5,max:11,step:0.01,rate:v=>sprintR(v,40)}],fig:SPRINT,
+  how:['Bruk 16-meteren på en 11er-bane, så slipper du å måle. Helst kunstgress og fotballsko.','Kort sprint, 16 m: Start på mållinjen i hjørnet av 16-meteren og løp langs kanten ut til 16-meterstreken.','Lang sprint, 40,3 m: Start i det ene hjørnet av 16-meterstreken og løp langs streken til det andre hjørnet.','Start stillestående med fremste fot bak streken. Klokken starter når du beveger deg og stopper når brystet passerer streken.','To forsøk på hver med 3 minutters pause. Skriv inn beste tid.']},
  {k:'dri',n:'Dribling og triksing',ab:'DRI',f:[{k:'v',lab:'Tid på slalåmløypa',u:'sek',min:6,max:40,step:0.1,rate:v=>zR(v,ageMed('dri'),1.0,true)},{k:'tr',lab:'Triksing (beste av 3 forsøk)',u:'stk',min:0,max:2000,step:1,rate:v=>zR(Math.log(v+1),Math.log(ageMed('tr')+1),0.7,false)}],fig:SLALOM,
   how:['Løype: 5 kjegler på rett linje, 2 meter mellom hver (2, 4, 6, 8 og 10 m fra start).','Tiden starter på første berøring. Første kjegle på høyre side, så annenhver side.','Rund siste kjegle og slalåm tilbake. Tiden stopper når ballen passerer startstreken.','Veltet eller hoppet over kjegle gir ugyldig forsøk. To forsøk, skriv inn beste.','Triksing: Alle kroppsdeler unntatt armer og hender. Tell berøringer før ballen treffer bakken. Tre forsøk, skriv inn beste.']},
  {k:'sku',n:'Skudd',ab:'SKU',f:[{k:'v',lab:'Treff i hjørnene av 10 skudd',u:'treff',min:0,max:10,step:1,rate:v=>[43,52,61,70,77,84,90,95,98,99,99][Math.round(v)]}],fig:SHOT,
@@ -1070,7 +1070,7 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form[data-t]');
  for(const inp of f.querySelectorAll('input[data-f]')){if(inp.value==='')continue;const fd=t.f.find(x=>x.k===inp.dataset.f),v=parseFloat(String(inp.value).replace(',','.'));
   if(!(v>=fd.min&&v<=fd.max)){inp.setCustomValidity(`Skriv et tall mellom ${fd.min} og ${fd.max}`);inp.reportValidity();inp.setCustomValidity('');return}val[fd.k]=v}
  if(!Object.keys(val).length){toast('Fyll inn minst én øvelse.');return}
- if(val.v!=null&&val.f40!=null&&val.f40<val.v*1.75){toast('Tiden på 40,3 meter ser for rask ut i forhold til tiden på 16,5 meter. Sjekk tidene.');return}
+ if(val.v!=null&&val.f40!=null&&val.f40<val.v*1.75){toast('Tiden på 40,3 meter ser for rask ut i forhold til tiden på 16 meter. Sjekk tidene.');return}
  const code=(f.querySelector('[data-code]').value||'').trim();
  if(code){const L=S.lock||{};if(L.until&&L.until>Date.now()){toast(`For mange feil koder. Prøv igjen om ${Math.ceil((L.until-Date.now())/60000)} min.`);return}
   const btn=f.querySelector('.go');btn.disabled=true;codeOk(code).then(ok=>{btn.disabled=false;
