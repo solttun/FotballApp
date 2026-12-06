@@ -14,6 +14,7 @@
 
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -941,7 +942,7 @@ function fx(ov,col){
    x.globalAlpha=Math.max(0,p.l);x.strokeStyle=x.fillStyle=p.c;
    if(p.dust){x.shadowBlur=0;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}else{x.lineWidth=p.s;x.lineCap='round';x.beginPath();x.moveTo(ox-(p.x-ox)*2,oy-(p.y-oy)*2);x.lineTo(p.x,p.y);x.stroke()}});
   x.globalAlpha=1;if(alive)raf=requestAnimationFrame(tick)};
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick);
+ if(DEMO||!matchMedia('(prefers-reduced-motion: reduce)').matches)raf=requestAnimationFrame(tick);
  return{burst(quick,k=1){const[cx,cy,w]=center();
    for(let i=0;i<(quick?60:170)*k;i++){const a=Math.random()*Math.PI*2,sp=(4+Math.random()*13)*dpr*(k<1?.7:1);P.push({x:cx+Math.cos(a)*w*.25,y:cy+Math.sin(a)*w*.3,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.009+Math.random()*.012,s:(1+Math.random()*2.4)*dpr,c:cols[i%4]})}
    [0,1,2].slice(0,k<1?1:3).forEach(i=>R.push({x:cx,y:cy,r:w*.3,v:(14-i*4)*dpr,a:.9,w:(5-i)*dpr,c:i?'#ffffff':col}))},
@@ -960,7 +961,7 @@ function reveal(t,before,after,o0,nb=[]){
  const count=dur=>{if(counted)return;counted=true;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/dur);n.textContent=Math.round(st+(after-st)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
  const F=fx(ov,gc),flip=()=>{ph('p4');F.burst();ov.querySelector('.rvt').textContent=fin;navigator.vibrate&&navigator.vibrate(60)};
  const end=()=>{T.forEach(clearTimeout);if(!ov.classList.contains('p4'))F.burst(true);['p1','p2','p3','p6','p4','p5'].forEach(ph);cl.forEach(c=>c.classList.add('on'));ov.querySelector('.rvt').textContent=fin;count(1)};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){ph('rm');end()}else{
+ if(!DEMO&&matchMedia('(prefers-reduced-motion: reduce)').matches){ph('rm');end()}else{
   at(60,()=>ph('p1'));at(1200,()=>ph('p2'));
   cl.forEach((c,k)=>at(2200+k*1300,()=>{c.classList.add('on');navigator.vibrate&&navigator.vibrate(25);if(k===2)ph('p3')}));
   at(6700,()=>{ph('p6');ov.querySelector('.rvt').textContent='3 … 2 … 1 …'});at(8000,flip);at(9000,()=>count(1800));at(10900,()=>ph('p5'));at(9500,()=>F.burst(false,.45));
