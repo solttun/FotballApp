@@ -662,7 +662,7 @@ const TYPES=['Fotballtrening','Kamp','Løping','Styrke','Aktivitet på skolen','
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const APPV='1.5';
+const APPV='1.6';
 const today=()=>ds(new Date());
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1154,7 +1154,7 @@ function route(){
 window.addEventListener('hashchange',route);
 
 let tt;
-function toast(msg,undo){last=undo;$('toastT').textContent=msg;$('undo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+function toast(msg){last=null;$('toastT').textContent=msg;$('undo').hidden=true;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3500)}
 $('undo').addEventListener('click',()=>{if(last){S=last;save();render()}$('toast').classList.remove('on')});
 const snap=()=>JSON.parse(JSON.stringify(S));
 const leaveSample=()=>{if(S.sample){S={prof:S.prof,matches:[],ses:[],ci:{}}}};
@@ -1329,9 +1329,10 @@ function openOnboard(){const cy=new Date().getFullYear(),P={};
   {h:'Hvor spiller du?',body:()=>`<label style="margin-top:0">Posisjon</label>${chipsH('pos',[['Keeper','Keeper'],['Forsvar','Forsvar'],['Midtbane','Midtbane'],['Angrep','Angrep']],P.pos||'Midtbane')}<label>Fødselsår</label>${chipsH('by',[...Array.from({length:8},(_,i)=>[cy-10-i,cy-10-i]),['x','Eldre']],P.by?(+P.by>=cy-17?P.by:'x'):'')}<input id="obByX" type="number" inputmode="numeric" placeholder="Skriv årstall, f.eks. 1985" style="margin-top:8px" value="${P.by&&+P.by<cy-17?P.by:''}"${P.by&&+P.by<cy-17?'':' hidden'}><label>Spiller på</label>${chipsH('sx',[['g','Gutte-/herrelag'],['j','Jente-/damelag']],P.sx||'')}`,
    wire:o=>{o.querySelector('[data-g="by"]').addEventListener('pick',()=>{const X=o.querySelector('#obByX');X.hidden=pick(o,'by')!=='x';if(!X.hidden)X.focus()})},
    save:o=>{P.pos=pick(o,'pos')||'Midtbane';{const v=pick(o,'by');if(v==='x'){const y=+o.querySelector('#obByX').value;if(!(y>=cy-95&&y<=cy-6)){toast('Skriv et gyldig fødselsår.');return false}P.by=String(y)}else P.by=v||''}P.sx=pick(o,'sx')||''}},
-  {h:'Hvilket lag spiller du på?',sub:'Skriv navnet på laget ditt. Du kan legge til flere lag senere.',last:'Start',body:()=>`<input id="obTeam" maxlength="24" placeholder="Navnet på laget" value="${esc(P.team||'')}">`,
-   save:o=>{P.team=o.querySelector('#obTeam').value.trim().slice(0,24)}}
- ],()=>{if(P.nick){S.prof={...S.prof,nick:P.nick,no:P.no,pos:P.pos||S.prof.pos,by:P.by||'',sx:P.sx||'',teams:P.team?[P.team]:(S.prof.teams||[])};S.start=S.start||today();save()}render()})}
+  {h:'Hvilke lag spiller du på?',sub:'Skriv inn alle lagene du er med på.',last:'Start',body:()=>`<div id="obTl"></div><div class="tl"><input id="obTeam" maxlength="24" placeholder="Navnet på laget"><button type="button" class="ghost" id="obTAdd" style="background:var(--kit);flex:none">Legg til</button></div>`,
+   wire:o=>{P.teams=P.teams||[];const I=o.querySelector('#obTeam'),L=o.querySelector('#obTl'),paint=()=>{L.innerHTML=P.teams.map((n,i)=>`<div class="tl"><span>${esc(n)}</span><button type="button" class="x" data-oi="${i}" aria-label="Fjern ${esc(n)}">×</button></div>`).join('');L.querySelectorAll('[data-oi]').forEach(b=>b.onclick=()=>{P.teams.splice(+b.dataset.oi,1);paint()})},add=()=>{const v=I.value.trim().slice(0,24);if(v&&!P.teams.includes(v)&&P.teams.length<6)P.teams.push(v);I.value='';paint();I.focus()};o.querySelector('#obTAdd').onclick=add;I.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});paint()},
+   save:o=>{const v=o.querySelector('#obTeam').value.trim().slice(0,24);if(v&&!P.teams.includes(v))P.teams.push(v)}}
+ ],()=>{if(P.nick){S.prof={...S.prof,nick:P.nick,no:P.no,pos:P.pos||S.prof.pos,by:P.by||'',sx:P.sx||'',teams:(P.teams&&P.teams.length)?P.teams:(S.prof.teams||[])};S.start=S.start||today();save()}render()})}
 if(!S.firstCard&&usageDays()>0)S.firstCard='før';
 render();prevB=earned();route();
 if(firstRun)openOnboard();
