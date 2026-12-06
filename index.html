@@ -13,6 +13,7 @@
 
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -131,10 +132,10 @@ dialog{border:1px solid var(--line);border-radius:26px;padding:20px;background:#
 dialog::backdrop{background:rgba(3,6,18,.7);backdrop-filter:blur(4px)}
 [hidden]{display:none!important}
 .goals{display:grid;gap:14px}
-.gl{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.gl{display:grid;grid-template-columns:7.2em minmax(60px,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .gl .bar{height:12px}
 .gl .bar i{background:linear-gradient(90deg,var(--grass),#b6ff5c);box-shadow:0 0 14px -2px rgba(34,224,122,.7)}
-.gl .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.gl>span:first-child{white-space:nowrap}.gl .v{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 .streak{display:flex;align-items:center;gap:16px;border-radius:24px;padding:14px 18px;margin-top:18px;background:linear-gradient(120deg,#ff6a3d,#ff2e63);box-shadow:0 14px 34px -14px rgba(255,46,99,.8);color:#fff;font-weight:600}
 .streak svg{width:44px;height:44px;flex:none}
 .streak .num{font-size:44px}
@@ -627,7 +628,7 @@ const KEY='draktlogg.v1';
 const RPE=['Veldig lett','Lett','Rolig','Middels','Litt hardt','Hardt','Tungt','Veldig tungt','Nesten maks','Maks'];
 const RPED=['Som å gå en tur. Du kunne holdt på hele dagen.','Som en rolig oppvarming. Kroppen var helt uthvilt.','Du ble varm, men pusten var rolig.','Du svettet og pustet mer, men det gikk lett.','Du merket at du jobbet, og pusten gikk fort.','Du ble sliten innimellom og trengte pausene.','Beina var tunge mot slutten, og du var skikkelig sliten.','Du måtte presse deg for å fullføre.','Du ga nesten alt og var glad da det var ferdig.','Det hardeste du har gjort. Du hadde ingenting igjen.'];
 const RPEC=['#7fd6ff','#7fe0b0','#5fd17f','#a8e05a','#e6e24a','#ffd23a','#ffad2e','#ff7f3a','#ff5a44','#ff3b47'];
-const TYPES=['Fotballtrening','Kamp','Løping','Styrke','Annen idrett'];
+const TYPES=['Fotballtrening','Kamp','Løping','Styrke','Aktivitet på skolen','Annen idrett'];const SKOLE='Aktivitet på skolen';const sload=s=>Math.round(s.min*s.rpe*(s.type===SKOLE?.5:1));
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -672,7 +673,7 @@ function chips(el,opts,init){
 }
 
 let mt,st2;
-function loadSum(from,to){return S.ses.filter(s=>s.date>from&&s.date<=to).reduce((a,s)=>a+s.min*s.rpe,0)}
+function loadSum(from,to){return S.ses.filter(s=>s.date>from&&s.date<=to).reduce((a,s)=>a+sload(s),0)}
 function stats(){
  const t=today(),acute=loadSum(addD(t,-7),t),chronic=loadSum(addD(t,-28),t)/4;
  const ratio=chronic>0?acute/chronic:null;
@@ -697,7 +698,7 @@ const BADGES=[
  ['Playmaker','Fem assist',()=>tot().a>=5,'#1d9bf0','M4 18c4-10 12-10 16 0M17 13l3 5-5 1'],
  ['Måljeger','Ti mål',()=>tot().g>=10,'#ff6a00','M12 3a9 9 0 1 0 .01 0M12 8a4 4 0 1 0 .01 0'],
  ['Kampklar','Ti kamper',()=>S.matches.length>=10,'#0f9d58','M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3h-2a2 2 0 0 1-4 0z'],
- ['Treningsbeist','Tjue økter',()=>S.ses.filter(s=>s.type!=='Kamp').length>=20,'#e11d2e','M3 12h3M18 12h3M6 8v8M18 8v8M9 10v4M15 10v4M9 12h6'],
+ ['Treningsbeist','Tjue økter',()=>S.ses.filter(s=>s.type!=='Kamp'&&s.type!==SKOLE).length>=20,'#e11d2e','M3 12h3M18 12h3M6 8v8M18 8v8M9 10v4M15 10v4M9 12h6'],
  ['Fast rytme','Tre uker på rad med minst to økter',()=>streak()>=3,'#14a35a','M4 17l5-5 4 4 7-8'],
  ['Sovemester','Sov 9 timer eller mer fem netter',()=>Object.values(S.ci).filter(c=>c.sleep>=9).length>=5,'#5b6cff','M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z'],
  ['Lytter til coachen','Kvitter ut 20 tips',()=>Object.values(S.ack||{}).reduce((a,x)=>a+x.length,0)>=20,'#22e07a','M4 5h16v11H9l-5 4zM8 10l3 3 5-5'],
@@ -736,7 +737,8 @@ function coach(){
 }
 function tips(){
  const t=today(),st=stats(),z=zone(st.ratio),ci=S.ci[t]||{},cy=S.ci[addD(t,-1)]||{},out=[],n=Math.floor(pd(t)/864e5);
- const recent=S.ses.filter(s=>s.date>=addD(t,-1)).sort((a,b)=>b.min*b.rpe-a.min*a.rpe)[0];
+ const recent=S.ses.filter(s=>s.date>=addD(t,-1)).sort((a,b)=>sload(b)-sload(a))[0];
+ {const td=S.ses.filter(s=>s.date===t);if(td.some(s=>s.type===SKOLE)&&td.some(s=>s.type!==SKOLE))out.unshift(['w','Dobbel dag i dag','Aktivitet på skolen og trening samme dag er mye. Spis godt mellom skolen og treningen, drikk nok vann og legg deg tidlig i kveld.'])}
  if(recent&&(recent.rpe>=7||recent.type==='Kamp'))out.push(['g','Fyll på etter tunge økter','Spis et måltid med karbohydrater og protein innen en time, for eksempel brødskiver og et glass melk, yoghurt med müsli eller pasta med kylling. På tunge dager trenger du et ekstra mellommåltid.']);
  if(ci.sleep!=null&&ci.sleep<8)out.push(['w','Mer søvn = mer fart','Du sov '+ci.sleep+' timer i natt. I din alder trenger kroppen 9–10 timer for å vokse, bli sterkere og huske det du lærer på trening. Skjermen av en time før leggetid i kveld!']);
  else if(ci.sleep>=9)out.push(['g','Godt utsovet!','Du sov '+(ci.sleep>=11?'over 10':ci.sleep)+' timer i natt. Det er sånn kroppen blir sterkere og raskere.']);
@@ -805,7 +807,7 @@ function render(){
  mt.opts(teams);st2.opts(teams);
  const tg=x=>multi&&x.team?`<span class="tag">${esc(x.team)}</span>`:'';
  $('perTeamW').hidden=!multi;
- const pt=teams.map(n=>[n,S.ses.filter(s=>s.date>addD(today(),-7)&&(s.team||teams[0])===n).reduce((a,s)=>a+s.min*s.rpe,0)]),pmx=Math.max(1,...pt.map(x=>x[1]));
+ const pt=teams.map(n=>[n,S.ses.filter(s=>s.date>addD(today(),-7)&&(s.team||teams[0])===n).reduce((a,s)=>a+sload(s),0)]),pmx=Math.max(1,...pt.map(x=>x[1]));
  $('perTeam').innerHTML=pt.map(([n,v])=>`<div class="wk" style="grid-template-columns:7em minmax(0,1fr) 3.6em"><span>${esc(n)}</span><div class="bar"><i style="width:${v/pmx*100}%"></i></div><span class="v">${Math.round(v)}</span></div>`).join('');
  $('teamTbl').innerHTML=multi?`<table style="width:100%;border-collapse:collapse;margin-bottom:8px"><thead><tr style="text-align:left;color:var(--mut);font-size:14px"><th>Lag</th><th style="text-align:right">Kamper</th><th style="text-align:right">Mål</th><th style="text-align:right">Assist</th></tr></thead><tbody>${teams.map(n=>{const x=ms.filter(m=>(m.team||teams[0])===n);return `<tr style="border-top:1px solid var(--line)"><td style="padding:8px 0;font-weight:600">${esc(n)}</td><td style="text-align:right">${x.length}</td><td style="text-align:right">${x.reduce((a,m)=>a+m.g,0)}</td><td style="text-align:right">${x.reduce((a,m)=>a+m.a,0)}</td></tr>`}).join('')}</tbody></table>`:'';
  {const d=dayCi();
@@ -833,7 +835,7 @@ function render(){
  const mx=Math.max(1,...wk.map(w=>w.v));
  $('weeks').innerHTML=wk.map(w=>`<div class="wk"><span>${w.lab==='Nå'?'<b>Nå</b>':w.lab.replace(' siden','')}</span><div class="bar"><i style="width:${w.v/mx*100}%;${w.lab==='Nå'?'background:'+({rød:'var(--red)',høy:'var(--warn)'}[z]||'var(--kit)'):''}"></i></div><span class="v">${Math.round(w.v)}</span></div>`).join('');
  const ss=[...S.ses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
- $('sesList').innerHTML=ss.length?ss.map(s=>`<li><div><div class="t">${esc(s.type)}${tg(s)}</div><div class="d">${fmt(s.date)}, ${s.min} min, tungt ${s.rpe}/10</div></div><div class="s">${s.min*s.rpe}</div><button class="x" data-del="s" data-id="${esc(s.id)}" aria-label="Slett økt">×</button></li>`).join(''):'<li class="empty">Ingen økter ennå. Logg den første over.</li>';
+ $('sesList').innerHTML=ss.length?ss.map(s=>`<li><div><div class="t">${esc(s.type)}${tg(s)}</div><div class="d">${fmt(s.date)}${s.type===SKOLE?'':', '+s.min+' min'}, tungt ${s.rpe}/10</div></div><div class="s">${sload(s)}</div><button class="x" data-del="s" data-id="${esc(s.id)}" aria-label="Slett økt">×</button></li>`).join(''):'<li class="empty">Ingen økter ennå. Logg den første over.</li>';
 }
 
 const FIGW=(vb,body,lab)=>`<svg viewBox="${vb}" style="width:100%;max-width:420px;display:block;margin:8px 0" role="img" aria-label="${lab}"><rect width="100%" height="100%" rx="12" fill="#0f5a34"/>${body}</svg>`;
@@ -915,7 +917,7 @@ async function codeOk(c){if(!/^\d{4}$/.test(c)||!crypto.subtle)return false;cons
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('FotballApp|'+ym),iterations:120000},k,256);
   if([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)===TH[ym])return true}return false}
 const honest=x=>!x.at||Math.round((new Date(x.at)-pd(x.date))/864e5)<=3;
-const hses=()=>S.ses.filter(honest);
+const hses=()=>S.ses.filter(s=>s.type!==SKOLE&&honest(s));
 const allVerified=(days=90)=>TESTS.every(t=>{const l=tlist(t.k),e=l[l.length-1];return e&&e.ver&&e.date>addD(today(),-days)});
 const SKINS=[
  {k:'tier',n:'Nivåkort',req:'Bronse, sølv eller gull etter hvor jevnt du trener',ok:()=>true},
@@ -1137,16 +1139,16 @@ $('matchForm').addEventListener('submit',e=>{e.preventDefault();const u=snap();l
 $('sDate').value=today();
 const ty=chips($('sType'),TYPES.filter(x=>x!=='Kamp').map(x=>[x,x]),'Fotballtrening');
 let sr=null;
-const calc=()=>{if(sr)$('sCalc').textContent=`Belastning for økten: ${(+$('sMin').value||0)*sr.get()}`};
+const calc=()=>{if(sr)$('sCalc').textContent=`Belastning for økten: ${sload({min:+$('sMin').value||0,rpe:sr.get(),type:ty?ty.get():''})}`};
 sr=rpePicker($('sRpe'),$('sRpeLab'),5,calc);
 $('sMin').addEventListener('input',calc);calc();
-const TDEF={Fotballtrening:90,Kamp:70,'Løping':30,Styrke:45,'Annen idrett':60};let minDirty=false;
+const TDEF={Fotballtrening:90,Kamp:70,'Løping':30,Styrke:45,'Aktivitet på skolen':45,'Annen idrett':60};let minDirty=false;
 $('sMin').addEventListener('input',e=>{if(e.isTrusted)minDirty=true});
 $('sType').addEventListener('click',()=>setTimeout(()=>{if(!minDirty&&TDEF[ty.get()]){$('sMin').value=TDEF[ty.get()];calc()}},0));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=b.parentNode.querySelector('input'),mn=+i.min||0,mx=+i.max||300,v=(Math.round((+i.value||0)/5)*5)+(+b.dataset.m);i.value=Math.max(mn,Math.min(mx,v));if(i.id==='sMin')minDirty=true;i.dispatchEvent(new Event('input',{bubbles:true}))});
 $('sesForm').addEventListener('submit',e=>{e.preventDefault();const u=snap();leaveSample();
  const s={id:uid(),team:st2.get()||(S.prof.teams||[])[0]||'',type:ty.get(),min:+$('sMin').value||0,rpe:sr.get(),date:$('sDate').value||today(),at:Date.now()};
- S.ses.push(s);save();render();const nb=celebrate();toast(nb.length?`Nytt merke: ${nb[0]}!`:`Økt lagret: ${s.min*s.rpe} i belastning. Bra jobba!`,u)});
+ S.ses.push(s);save();render();const nb=celebrate();toast(nb.length?`Nytt merke: ${nb[0]}!`:`Økt lagret: ${sload(s)} i belastning. Bra jobba!`,u)});
 
 // Slett
 document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const u=snap(),id=b.dataset.id;
@@ -1199,14 +1201,14 @@ $('clearSample').addEventListener('click',()=>{const u=snap();S={prof:{nick:'',n
 
 // Hurtiglogging
 let qPick=null;
-function quickTpl(){const seen=new Set(),out=[];for(const x of [...S.ses].filter(s=>s.type!=='Kamp').sort((a,b)=>(b.at||0)-(a.at||0)||b.date.localeCompare(a.date))){const k=x.team+'|'+x.type+'|'+x.min;if(seen.has(k))continue;seen.add(k);out.push({team:x.team,type:x.type,min:x.min});if(out.length===3)break}
- if(!out.length)out.push({team:(S.prof.teams||[])[0]||'',type:'Fotballtrening',min:90});return out}
+function quickTpl(){const seen=new Set(),out=[];for(const x of [...S.ses].filter(s=>s.type!=='Kamp'&&s.type!==SKOLE).sort((a,b)=>(b.at||0)-(a.at||0)||b.date.localeCompare(a.date))){const k=x.team+'|'+x.type+'|'+x.min;if(seen.has(k))continue;seen.add(k);out.push({team:x.team,type:x.type,min:x.min});if(out.length===3)break}
+ if(!out.length)out.push({team:(S.prof.teams||[])[0]||'',type:'Fotballtrening',min:90});{const wd=new Date().getDay();if(wd>0&&wd<6)out.push({team:'',type:SKOLE,min:45,school:1})}return out}
 function renderQuick(){const t=today(),done=S.ses.filter(s=>s.date===t),tp=quickTpl();
- const head=done.length?`<b>Dagens økt er logget ✓</b><span>${done.map(d=>`${esc(d.type)} ${d.min} min, ${d.rpe}/10`).join(' · ')}. Trente du mer i dag? Trykk på en økt til.</span>`:`<b>Logg dagens økt</b>`;
- $('quick').innerHTML=`<div class="trem qk">${head}<div class="qtpl">${tp.map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="${qPick===i}">${esc(x.type)}<small>${x.min} min${x.team?' · '+esc(x.team):''}</small></button>`).join('')}<a href="#kamper" class="qoth qkamp">Kamp</a><a href="#trening" class="qoth">Annet …</a></div>
+ const head=done.length?`<b>Dagens økt er logget ✓</b><span>${done.map(d=>`${esc(d.type)}${d.type===SKOLE?'':' '+d.min+' min'}, ${d.rpe}/10`).join(' · ')}. Trente du mer i dag? Trykk på en økt til.</span>`:`<b>Logg dagens økt</b>`;
+ $('quick').innerHTML=`<div class="trem qk">${head}<div class="qtpl">${tp.map((x,i)=>`<button type="button" data-q="${i}" aria-pressed="${qPick===i}">${esc(x.type)}${x.school?'':`<small>${x.min} min${x.team?' · '+esc(x.team):''}</small>`}</button>`).join('')}<a href="#kamper" class="qoth qkamp">Kamp</a><a href="#trening" class="qoth">Annet …</a></div>
  ${qPick!=null?`<p class="note" style="margin:6px 0 0">Hvor tungt? Trykk for å lagre.</p><div class="rpe qrpe">${RPEC.map((c,i)=>`<button type="button" style="background:${c};opacity:1" data-r="${i+1}" aria-label="${i+1}: ${RPE[i]}">${i+1}</button>`).join('')}</div><div class="rpeleg"><span><b>1–3</b>Lett og rolig</span><span><b>4–6</b>Svettet og jobbet</span><span><b>7–8</b>Tungt, måtte presse deg</span><span><b>9–10</b>Ga alt</span></div>`:''}</div>`;
  $('quick').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{qPick=qPick===+b.dataset.q?null:+b.dataset.q;renderQuick()});
- $('quick').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=tp[qPick],u=snap();leaveSample();const s={id:uid(),team:x.team,type:x.type,min:x.min,rpe:+b.dataset.r,date:t,at:Date.now()};S.ses.push(s);qPick=null;save();render();const nb=celebrate();toast(nb.length?`Nytt merke: ${nb[0]}!`:`Økt lagret: ${s.min*s.rpe} i belastning. Bra jobba!`,u)});
+ $('quick').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=tp[qPick],u=snap();leaveSample();const s={id:uid(),team:x.team,type:x.type,min:x.min,rpe:+b.dataset.r,date:t,at:Date.now()};S.ses.push(s);qPick=null;save();render();const nb=celebrate();toast(nb.length?`Nytt merke: ${nb[0]}!`:`Økt lagret: ${sload(s)} i belastning. Bra jobba!`,u)});
 }
 // Sikkerhetskopi
 function restore(d){if(!d||!d.prof||!Array.isArray(d.matches)||!Array.isArray(d.ses))throw 0;const u=snap();S={...d,ci:d.ci||{},lastBk:d.lastBk||today()};save();render();toast('Sikkerhetskopien er hentet inn.',u)}
